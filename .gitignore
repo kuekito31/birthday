@@ -40,3 +40,10 @@ desktop.ini
 # Dependencies and build output
 node_modules/
 dist/
+
+# Permitir las fotografías del regalo
+!assets/photos/*.png
+!assets/photos/*.jpg
+!assets/photos/*.jpeg
+!assets/photos/*.gif
+!assets/photos/*.webp
