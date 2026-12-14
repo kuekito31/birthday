@@ -93,18 +93,25 @@ async function setupBirthdayParticles() {
         fpsLimit: 30,
         detectRetina: false,
         particles: {
-          number: { value: 30, density: { enable: true, area: 900 } },
-          color: { value: ["#ffffff", "#ffe2ef", "#e8dcff", "#fff0bd"] },
+          number: { value: 42, density: { enable: true, area: 850 } },
+          // Tonos con más contraste, pero dentro de la paleta romántica de la portada.
+          color: { value: ["#ffffff", "#e85d9b", "#a783ed", "#55b7c5", "#f2b84b"] },
           shape: { type: "circle" },
           opacity: {
-            value: { min: 0.18, max: 0.62 },
-            animation: { enable: true, speed: 0.45, minimumValue: 0.12, sync: false }
+            value: { min: 0.42, max: 0.92 },
+            animation: { enable: true, speed: 0.7, minimumValue: 0.28, sync: false }
           },
-          size: { value: { min: 1, max: 3 } },
+          size: { value: { min: 2, max: 4.5 } },
+          shadow: {
+            enable: true,
+            color: "#f7b6d5",
+            blur: 7,
+            offset: { x: 0, y: 0 }
+          },
           move: {
             enable: true,
             direction: "top",
-            speed: { min: 0.12, max: 0.42 },
+            speed: { min: 0.16, max: 0.5 },
             random: true,
             straight: false,
             outModes: { default: "out" }
