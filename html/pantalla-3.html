@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17172f">
+  <meta name="description" content="Un pequeño cielo que florece con cada estrella.">
+  <title>Pantalla 3 · Un cielo para ti</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/pantalla-3.js" defer></script>
+</head>
+<body>
+  <main class="birthday-page constellation-page">
+    <div class="night-grain" aria-hidden="true"></div>
+    <div class="night-halo night-halo--one" aria-hidden="true"></div>
+    <div class="night-halo night-halo--two" aria-hidden="true"></div>
+    <div class="constellation-sky" id="constellation-sky" aria-label="Siete estrellas para descubrir">
+      <svg class="constellation-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line data-line="0" x1="20" y1="32" x2="50" y2="53"/>
+        <line data-line="1" x1="78" y1="27" x2="50" y2="53"/>
+        <line data-line="2" x1="12" y1="57" x2="50" y2="53"/>
+        <line data-line="3" x1="88" y1="55" x2="50" y2="53"/>
+        <line data-line="4" x1="25" y1="78" x2="50" y2="53"/>
+        <line data-line="5" x1="74" y1="80" x2="50" y2="53"/>
+        <line data-line="6" x1="50" y1="18" x2="50" y2="53"/>
+      </svg>
+
+      <button class="wish-star wish-star--1" type="button" data-star="0" aria-label="Descubrir estrella 1"><span>✦</span></button>
+      <button class="wish-star wish-star--2" type="button" data-star="1" aria-label="Descubrir estrella 2"><span>✧</span></button>
+      <button class="wish-star wish-star--3" type="button" data-star="2" aria-label="Descubrir estrella 3"><span>✧</span></button>
+      <button class="wish-star wish-star--4" type="button" data-star="3" aria-label="Descubrir estrella 4"><span>✦</span></button>
+      <button class="wish-star wish-star--5" type="button" data-star="4" aria-label="Descubrir estrella 5"><span>✧</span></button>
+      <button class="wish-star wish-star--6" type="button" data-star="5" aria-label="Descubrir estrella 6"><span>✦</span></button>
+      <button class="wish-star wish-star--7" type="button" data-star="6" aria-label="Descubrir estrella 7"><span>✧</span></button>
+    </div>
+
+    <section class="constellation-content" aria-labelledby="constellation-title">
+      <header class="constellation-heading">
+        <p class="constellation-kicker">UN UNIVERSO PEQUEÑITO, SOLO PARA TI</p>
+        <h1 id="constellation-title" class="constellation-title">Hay luces que hacen <span>bonita la noche.</span></h1>
+        <p class="constellation-intro">Encontré siete escondidas por aquí. Toca cada estrella y mira lo que pasa. ✨</p>
+      </header>
+
+      <div class="moon-garden" id="moon-garden" aria-live="polite">
+        <div class="moon-aura" aria-hidden="true"></div>
+        <div class="moon-orbit moon-orbit--one" aria-hidden="true"></div>
+        <div class="moon-orbit moon-orbit--two" aria-hidden="true"></div>
+        <div class="bloom-flower" id="bloom-flower" aria-hidden="true">
+          <span class="bloom-petal bloom-petal--1"></span>
+          <span class="bloom-petal bloom-petal--2"></span>
+          <span class="bloom-petal bloom-petal--3"></span>
+          <span class="bloom-petal bloom-petal--4"></span>
+          <span class="bloom-petal bloom-petal--5"></span>
+          <span class="bloom-petal bloom-petal--6"></span>
+          <span class="bloom-petal bloom-petal--7"></span>
+          <span class="bloom-core">♡</span>
+        </div>
+        <div class="moon-caption">un deseo tomando forma</div>
+      </div>
+
+      <div class="star-progress" aria-label="Progreso de estrellas">
+        <span id="star-progress-text">0 de 7 luces encontradas</span>
+        <div class="star-progress-track"><span id="star-progress-fill"></span></div>
+      </div>
+
+      <p class="star-message" id="star-message" aria-live="polite">Psst... la primera estrella está esperando que la encuentres.</p>
+
+      <div class="constellation-reveal" id="constellation-reveal" hidden>
+        <span class="reveal-sparkle" aria-hidden="true">✧</span>
+        <p class="reveal-overline">TU PEQUEÑO UNIVERSO</p>
+        <h2>Y entonces, floreció una estrella.</h2>
+        <p>Ojalá nunca olvides que mereces un cielo lleno de cosas bonitas, incluso en los días nublados. Que la vida te sorprenda con motivos para reír, abrazos que se sientan como hogar y sueños que encuentren su camino hasta ti.</p>
+        <span class="reveal-signature">Con cariño, para Meri ♡</span>
+      </div>
+
+      <nav class="page-navigation constellation-navigation" aria-label="Navegación entre pantallas">
+        <a class="nav-soft-button" href="pantalla-2.html"><span aria-hidden="true">←</span> Atrás</a>
+        <span class="page-indicator">03 <i></i> 03</span>
+        <span class="nav-soft-button nav-soft-button--next nav-end-label" aria-current="page">Final</span>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
