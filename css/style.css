@@ -1741,3 +1741,40 @@ body > .memory-card__panel { display: none !important; }
   .memory-card__panel { margin: 0 8px 14px; padding: 0 2px 2px; }
   .memory-card__panel.message-panel { margin: 0 4px 12px; padding: 16px 12px 18px; }
 }
+
+
+/* Enredaderas laterales: crecen desde los bordes sin invadir el contenido. */
+.vine-garden { position: fixed; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
+.edge-vine { position: absolute; top: 3vh; width: clamp(74px, 11vw, 150px); height: min(94vh, 790px); overflow: visible; opacity: .9; }
+.edge-vine--left { left: -12px; }
+.edge-vine--right { right: -12px; }
+.vine-stem { fill: none; stroke: #6f9f79; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: vine-grow 2.8s cubic-bezier(.22,.7,.25,1) .25s forwards; filter: drop-shadow(0 2px 2px rgba(91,135,99,.12)); }
+.vine-stem--fine { stroke-width: 2.5; animation-delay: .8s; }
+.vine-leaves path { fill: #9bc8a0; stroke: #6f9f79; stroke-width: 1.4; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; opacity: 0; animation: leaf-bloom .65s ease-out forwards; }
+.vine-leaves path:nth-child(2n) { fill: #b8d9ae; }
+.vine-leaves path:nth-child(1) { animation-delay: 1s; }
+.vine-leaves path:nth-child(2) { animation-delay: 1.25s; }
+.vine-leaves path:nth-child(3) { animation-delay: 1.5s; }
+.vine-leaves path:nth-child(4) { animation-delay: 1.75s; }
+.vine-leaves path:nth-child(5) { animation-delay: 2s; }
+.vine-leaves path:nth-child(6) { animation-delay: 2.25s; }
+.vine-leaves path:nth-child(7) { animation-delay: 2.5s; }
+.vine-blossoms circle:not(:first-child) { fill: #f3b4cf; stroke: #fff5fa; stroke-width: 1.2; opacity: 0; transform-box: fill-box; transform-origin: center; animation: flower-open .7s cubic-bezier(.2,.8,.25,1) forwards; }
+.vine-blossoms circle:first-child { fill: #f7d982; opacity: 0; animation: flower-open .5s ease-out forwards; }
+.vine-blossoms g:nth-child(1) { animation-delay: 1.65s; }
+.vine-blossoms g:nth-child(2) { animation-delay: 2.05s; }
+.vine-blossoms g:nth-child(3) { animation-delay: 2.4s; }
+.vine-blossoms g:nth-child(4) { animation-delay: 2.75s; }
+@keyframes vine-grow { to { stroke-dashoffset: 0; } }
+@keyframes leaf-bloom { from { opacity: 0; transform: scale(.25) rotate(-25deg); } to { opacity: .95; transform: scale(1) rotate(0); } }
+@keyframes flower-open { from { opacity: 0; transform: scale(.1) rotate(-35deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@media (max-width: 760px) {
+  .edge-vine { width: 64px; height: 78vh; top: 10vh; opacity: .72; }
+  .edge-vine--left { left: -24px; }
+  .edge-vine--right { right: -24px; }
+}
+@media (max-width: 420px) { .edge-vine { width: 52px; opacity: .58; } }
+@media (prefers-reduced-motion: reduce) {
+  .vine-stem { stroke-dashoffset: 0; animation: none; }
+  .vine-leaves path, .vine-blossoms circle { opacity: 1; animation: none; }
+}
