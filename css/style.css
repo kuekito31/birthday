@@ -430,3 +430,61 @@ h1 span {
   .nav-soft-button { padding: 8px 11px; font-size: .8rem; }
   .page-indicator { gap: 5px; }
 }
+
+/* Marco floral adaptable para Pantalla 1 */
+.floral-frame {
+  position: fixed;
+  z-index: 4;
+  inset: clamp(9px, 1.7vw, 22px);
+  border: 1px solid rgba(119, 174, 143, .32);
+  border-radius: clamp(18px, 2.5vw, 30px);
+  box-shadow: inset 0 0 0 4px rgba(255,255,255,.28);
+  pointer-events: none;
+}
+.floral-frame::before {
+  position: absolute;
+  content: "";
+  inset: 5px;
+  border: 1px dashed rgba(214, 137, 173, .26);
+  border-radius: inherit;
+}
+.floral-corner {
+  position: absolute;
+  display: block;
+  color: #d985ad;
+  font-family: Georgia, serif;
+  font-size: clamp(1.65rem, 3.6vw, 2.8rem);
+  line-height: 1;
+  text-shadow: 0 2px 12px rgba(216,133,173,.24);
+  animation: flower-sway 4s ease-in-out infinite alternate;
+}
+.floral-corner i {
+  position: absolute;
+  color: #78b695;
+  font-size: clamp(1.4rem, 3vw, 2.3rem);
+  font-style: normal;
+  text-shadow: 0 2px 10px rgba(120,182,149,.25);
+}
+.floral-corner--tl { top: 5px; left: 8px; transform-origin: 20% 20%; }
+.floral-corner--tr { top: 5px; right: 8px; transform-origin: 80% 20%; animation-delay: .7s; }
+.floral-corner--bl { bottom: 5px; left: 8px; transform-origin: 20% 80%; animation-delay: 1.3s; }
+.floral-corner--br { right: 8px; bottom: 5px; transform-origin: 80% 80%; animation-delay: 1.9s; }
+.floral-corner--tl i { top: 15px; left: 22px; transform: rotate(-25deg); }
+.floral-corner--tr i { top: 15px; right: 22px; transform: scaleX(-1) rotate(-25deg); }
+.floral-corner--bl i { bottom: 15px; left: 22px; transform: scaleY(-1) rotate(-25deg); }
+.floral-corner--br i { right: 22px; bottom: 15px; transform: scale(-1) rotate(-25deg); }
+@keyframes flower-sway {
+  from { translate: 0 0; rotate: -4deg; }
+  to { translate: 0 -3px; rotate: 4deg; }
+}
+@media (max-width: 520px) {
+  .floral-frame { inset: 7px; border-radius: 17px; }
+  .floral-frame::before { inset: 4px; }
+  .floral-corner { font-size: 1.55rem; }
+  .floral-corner i { font-size: 1.35rem; }
+  .floral-corner--tl, .floral-corner--tr { top: 4px; }
+  .floral-corner--bl, .floral-corner--br { bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floral-corner { animation: none; }
+}
