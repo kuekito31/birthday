@@ -728,6 +728,7 @@ h1 span {
   touch-action: pan-y;
 }
 .reason-track {
+  position: relative;
   display: flex;
   align-items: stretch;
   gap: clamp(14px, 2.2vw, 26px);
