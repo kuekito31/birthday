@@ -21,6 +21,11 @@ const wishes = [
 
 let found = 0;
 
+
+// Ambient details: tiny stars stay decorative and never block the seven clickable wishes.
+const decoration = document.querySelector("#sky-decoration");
+const cometLayer = document.querySelector("#comet-layer");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 // GSAP mejora las entradas y las respuestas visuales; si el CDN no carga,
 // las interacciones originales con CSS siguen funcionando normalmente.
 const motion = window.gsap || null;
@@ -34,11 +39,6 @@ if (motion && !reducedMotion) {
   }, "-=0.3");
   motion.from(".moon-garden", { opacity: 0, scale: 0.82, duration: 1.1, ease: "power2.out" }, "-=0.65");
 }
-
-// Ambient details: tiny stars stay decorative and never block the seven clickable wishes.
-const decoration = document.querySelector("#sky-decoration");
-const cometLayer = document.querySelector("#comet-layer");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (decoration) {
   const tinyStars = Array.from({ length: 42 }, (_, index) => {
