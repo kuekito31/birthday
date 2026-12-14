@@ -1601,3 +1601,64 @@ h1 span {
 @media (prefers-reduced-motion: reduce) {
   .memory-card__hint > span { transition: none; }
 }
+
+
+/* Los recuerdos se abren como una ventana flotante: el resto de la página no se mueve. */
+.memory-backdrop {
+  position: fixed;
+  z-index: 39;
+  inset: 0;
+  background: rgba(66, 48, 67, .28);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  backdrop-filter: blur(3px);
+  transition: opacity 240ms ease, visibility 240ms ease;
+}
+.memory-backdrop.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.memory-card__panel {
+  position: fixed;
+  z-index: 50;
+  top: 50%;
+  left: 50%;
+  width: min(88vw, 360px);
+  max-height: min(78svh, 680px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: 0;
+  padding: 22px 20px;
+  border: 1px solid rgba(255,255,255,.96);
+  border-radius: 24px;
+  background: rgba(255,250,253,.985);
+  box-shadow: 0 28px 90px rgba(61,42,65,.3), 0 0 0 7px rgba(255,255,255,.16);
+  transform: translate(-50%, -50%);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(196,151,180,.5) transparent;
+}
+.memory-card__panel[hidden] { display: none; }
+.memory-card__panel.message-panel {
+  width: min(88vw, 410px);
+  padding: 22px 24px 24px;
+}
+.memory-card.is-open { z-index: auto; }
+.memory-card__toggle { position: relative; z-index: 1; }
+.page-navigation { z-index: 30; }
+@media (max-width: 520px) {
+  .memory-card__panel {
+    width: min(90vw, 350px);
+    max-height: min(76svh, 620px);
+    padding: 18px 16px;
+  }
+  .memory-card__panel.message-panel {
+    width: min(90vw, 390px);
+    padding: 19px 17px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .memory-backdrop { transition: none; }
+}
