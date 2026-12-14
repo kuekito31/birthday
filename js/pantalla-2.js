@@ -41,6 +41,21 @@ const dotsContainer = document.querySelector("#reason-dots");
 const counter = document.querySelector("#reason-counter");
 
 if (reasonTrack && reasonWindow) {
+  const cardsForIntro = Array.from(reasonTrack.querySelectorAll(".reason-card"));
+  if (window.gsap && !reduceMotion) {
+    window.gsap.from(".reason-heading > *", {
+      opacity: 0, y: 16, duration: 0.7, stagger: 0.12, ease: "power3.out"
+    });
+    window.gsap.from(cardsForIntro, {
+      opacity: 0, y: 28, scale: 0.94, duration: 0.75,
+      stagger: 0.1, ease: "power3.out", delay: 0.25,
+      clearProps: "opacity,transform"
+    });
+    window.gsap.from(".reason-controls, .reason-navigation", {
+      opacity: 0, y: 12, duration: 0.55, stagger: 0.12,
+      ease: "power2.out", delay: 0.65
+    });
+  }
   const cards = Array.from(reasonTrack.querySelectorAll(".reason-card"));
   let activeIndex = 0;
 
