@@ -4,21 +4,98 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fff0f6">
-  <title>Pantalla 2 · La sorpresa continúa</title>
+  <meta name="description" content="Pequeñas cosas que hacen especial a Meri.">
+  <title>Pantalla 2 · Cosas que me gustan de ti</title>
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/pantalla-2.js" defer></script>
 </head>
 <body>
-  <main class="birthday-page">
+  <main class="birthday-page reason-page">
     <div class="glow glow--one" aria-hidden="true"></div>
     <div class="glow glow--two" aria-hidden="true"></div>
     <div class="flower-particles" id="flower-particles" aria-hidden="true"></div>
-    <section class="birthday-card">
-      <p class="eyebrow">02 · LO QUE SIGUE</p>
-      <h1>La sorpresa <span>continúa</span></h1>
-      <p class="subtitle">Esta parte la iremos llenando poco a poco. Todavía quedan cositas bonitas por descubrir. ♡</p>
-      <a class="continue-button" href="pantalla-1.html">Volver a Pantalla 1</a>
+
+    <section class="reason-content" aria-labelledby="reason-title">
+      <header class="reason-heading">
+        <p class="eyebrow">UN MONTÓN DE PEQUEÑOS DETALLES</p>
+        <h1 id="reason-title" class="reason-title">Cosas que me <span>gustan de ti</span></h1>
+        <p class="reason-intro">Hay tantas cositas que podría escribir una lista interminable... ♡</p>
+      </header>
+
+      <div class="reason-carousel" aria-label="Lista horizontal de cosas que me gustan de ti">
+        <button class="reason-arrow reason-arrow--left" type="button" id="reason-prev" aria-label="Tarjeta anterior">‹</button>
+        <div class="reason-window" id="reason-window">
+          <div class="reason-track" id="reason-track">
+
+            <!-- TARJETA: para añadir otra, copia este article completo y edita título, descripción e imagen. -->
+            <article class="reason-card is-active" tabindex="0" role="button" aria-label="Seleccionar tarjeta 1">
+              <div class="reason-card__ornament" aria-hidden="true">✿</div>
+              <div class="reason-card__inner">
+                <p class="reason-card__number">01 <span>♡</span></p>
+                <h2 class="reason-card__title">Escribe aquí una frase bonita</h2>
+                <p class="reason-card__detail">Aquí puedes explicar con tus propias palabras por qué te gusta eso, contar algún detalle o recordar un momento especial.</p>
+                <div class="reason-card__image">
+                  <!-- Cambia el contenido por: <img src="../assets/photos/tu-foto.jpg" alt="Descripción"> -->
+                  <span aria-hidden="true">✧</span>
+                  <small>Tu fotografía aquí</small>
+                </div>
+              </div>
+              <div class="reason-card__flower" aria-hidden="true">❀</div>
+            </article>
+
+            <article class="reason-card" tabindex="0" role="button" aria-label="Seleccionar tarjeta 2">
+              <div class="reason-card__ornament" aria-hidden="true">❀</div>
+              <div class="reason-card__inner">
+                <p class="reason-card__number">02 <span>♡</span></p>
+                <h2 class="reason-card__title">Otra cosa que te hace especial</h2>
+                <p class="reason-card__detail">Escribe aquí el texto más pequeño. Puedes extenderte lo que necesites; la tarjeta se adapta al contenido.</p>
+                <div class="reason-card__image">
+                  <span aria-hidden="true">✧</span>
+                  <small>Tu fotografía aquí</small>
+                </div>
+              </div>
+              <div class="reason-card__flower" aria-hidden="true">✿</div>
+            </article>
+
+            <article class="reason-card" tabindex="0" role="button" aria-label="Seleccionar tarjeta 3">
+              <div class="reason-card__ornament" aria-hidden="true">✽</div>
+              <div class="reason-card__inner">
+                <p class="reason-card__number">03 <span>♡</span></p>
+                <h2 class="reason-card__title">Una pequeña razón más</h2>
+                <p class="reason-card__detail">Puedes reemplazar este texto por una anécdota, una cualidad o cualquier detalle que quieras dedicarle.</p>
+                <div class="reason-card__image">
+                  <span aria-hidden="true">✧</span>
+                  <small>Tu fotografía aquí</small>
+                </div>
+              </div>
+              <div class="reason-card__flower" aria-hidden="true">❁</div>
+            </article>
+
+            <article class="reason-card" tabindex="0" role="button" aria-label="Seleccionar tarjeta 4">
+              <div class="reason-card__ornament" aria-hidden="true">❁</div>
+              <div class="reason-card__inner">
+                <p class="reason-card__number">04 <span>♡</span></p>
+                <h2 class="reason-card__title">Y todavía hay muchas más</h2>
+                <p class="reason-card__detail">Duplica esta tarjeta para seguir agregando razones. El carrusel se ajustará automáticamente al número de tarjetas.</p>
+                <div class="reason-card__image">
+                  <span aria-hidden="true">✧</span>
+                  <small>Tu fotografía aquí</small>
+                </div>
+              </div>
+              <div class="reason-card__flower" aria-hidden="true">✽</div>
+            </article>
+
+          </div>
+        </div>
+        <button class="reason-arrow reason-arrow--right" type="button" id="reason-next" aria-label="Tarjeta siguiente">›</button>
+      </div>
+
+      <div class="reason-controls">
+        <div class="reason-dots" id="reason-dots" aria-label="Elegir tarjeta"></div>
+        <p class="reason-counter" id="reason-counter" aria-live="polite">01 / 04</p>
+      </div>
+      <a class="reason-back" href="pantalla-1.html">← Volver a la página anterior</a>
     </section>
   </main>
-  <script src="../js/pantalla-2.js" defer></script>
 </body>
 </html>
