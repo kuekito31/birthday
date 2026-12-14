@@ -1662,3 +1662,47 @@ h1 span {
 @media (prefers-reduced-motion: reduce) {
   .memory-backdrop { transition: none; }
 }
+
+
+/* Los modales viven directamente en body: evita recortes por transform/overflow de sus tarjetas. */
+body > .memory-backdrop {
+  position: fixed;
+  z-index: 999;
+  inset: 0;
+}
+body > .memory-card__panel {
+  position: fixed;
+  z-index: 1000;
+  top: 50%;
+  left: 50%;
+  width: min(88vw, 360px);
+  max-height: min(78svh, 680px);
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 22px 20px;
+  border: 1px solid rgba(255,255,255,.96);
+  border-radius: 24px;
+  background: rgba(255,250,253,.985);
+  box-shadow: 0 28px 90px rgba(61,42,65,.3), 0 0 0 7px rgba(255,255,255,.16);
+  transform: translate(-50%, -50%);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(196,151,180,.5) transparent;
+}
+body > .memory-card__panel[hidden] { display: none !important; }
+body > .memory-card__panel.message-panel {
+  width: min(88vw, 410px);
+  padding: 22px 24px 24px;
+}
+@media (max-width: 520px) {
+  body > .memory-card__panel {
+    width: min(90vw, 350px);
+    max-height: min(76svh, 620px);
+    padding: 18px 16px;
+  }
+  body > .memory-card__panel.message-panel {
+    width: min(90vw, 390px);
+    padding: 19px 17px 20px;
+  }
+}
