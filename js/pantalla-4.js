@@ -173,6 +173,9 @@ nightAudioToggle.addEventListener("click", async () => {
 
 function changeScene(scene) {
   if (!sceneCopy[scene]) return;
+
+  // Al cambiar de momento, ninguna canción anterior debe quedarse sonando.
+  stopSongCards();
   activeScene = scene;
   page.dataset.scene = scene;
   page.setAttribute("data-scene", scene);
