@@ -7,6 +7,7 @@ const finalAudio = document.querySelector("#final-night-audio");
 const finalBlock = document.querySelector("#music-final");
 const karaokeLine = document.querySelector("#karaoke-line");
 const karaokeProgress = document.querySelector("#karaoke-progress");
+const nightAudioToggle = document.querySelector("#night-audio-toggle");
 const title = document.querySelector("#music-title");
 const subtitle = document.querySelector("#music-subtitle");
 const kicker = document.querySelector("#music-kicker");
@@ -78,17 +79,40 @@ async function enterNight() {
   status.textContent = "Un último momento para ti… ♡";
   try {
     await finalAudio.play();
+    nightAudioToggle.textContent = "Ⅱ Pausar canción";
     status.textContent = "Reproduciendo una canción para acompañar este pequeño mensaje. ♡";
   } catch (error) {
-    status.textContent = "Añade tu canción en assets/audio/noche-final.mp3 y pulsa reproducir en el control del navegador si hace falta.";
+    nightAudioToggle.textContent = "▶ Reproducir canción";
+    status.textContent = "Añade tu canción en assets/audio/noche-final.mp3 y pulsa reproducir aquí.";
   }
 }
+
+nightAudioToggle.addEventListener("click", async () => {
+  if (finalAudio.paused) {
+    try {
+      await finalAudio.play();
+      nightAudioToggle.textContent = "Ⅱ Pausar canción";
+      status.textContent = "La canción sigue acompañando tus mensajes. ♡";
+    } catch (error) {
+      status.textContent = "No se encontró el audio. Revisa assets/audio/noche-final.mp3.";
+    }
+  } else {
+    finalAudio.pause();
+    nightAudioToggle.textContent = "▶ Continuar canción";
+    status.textContent = "La canción está en pausa."; 
+  }
+});
 
 function changeScene(scene) {
   if (!sceneCopy[scene]) return;
   activeScene = scene;
   page.dataset.scene = scene;
   sceneButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.sceneButton === scene)));
+
+  const [heading, description, eyebrow] = sceneCopy[scene];
+  title.textContent = heading;
+  subtitle.textContent = description;
+  kicker.textContent = eyebrow;
 
   if (scene === "night") {
     enterNight();
@@ -99,10 +123,6 @@ function changeScene(scene) {
   page.classList.remove("is-final-night");
   finalBlock.hidden = true;
   cards.forEach(card => { card.hidden = card.dataset.sceneCard !== scene; });
-  const [heading, description, eyebrow] = sceneCopy[scene];
-  title.innerHTML = heading;
-  subtitle.textContent = description;
-  kicker.textContent = eyebrow;
   status.textContent = "Elige una nubecita para escuchar su canción. ♡";
 }
 
