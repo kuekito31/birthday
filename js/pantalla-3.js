@@ -21,6 +21,20 @@ const wishes = [
 
 let found = 0;
 
+// GSAP mejora las entradas y las respuestas visuales; si el CDN no carga,
+// las interacciones originales con CSS siguen funcionando normalmente.
+const motion = window.gsap || null;
+if (motion && !reducedMotion) {
+  motion.from(".constellation-kicker", { opacity: 0, y: -12, duration: 0.8, ease: "power2.out" });
+  motion.from(".constellation-title", { opacity: 0, y: 18, duration: 1, ease: "power3.out" }, "-=0.45");
+  motion.from(".constellation-intro", { opacity: 0, y: 12, duration: 0.8, ease: "power2.out" }, "-=0.55");
+  motion.from(".wish-star", {
+    opacity: 0, scale: 0.35, duration: 0.85, stagger: 0.11,
+    ease: "back.out(1.8)", clearProps: "opacity,scale"
+  }, "-=0.3");
+  motion.from(".moon-garden", { opacity: 0, scale: 0.82, duration: 1.1, ease: "power2.out" }, "-=0.65");
+}
+
 // Ambient details: tiny stars stay decorative and never block the seven clickable wishes.
 const decoration = document.querySelector("#sky-decoration");
 const cometLayer = document.querySelector("#comet-layer");
@@ -66,6 +80,16 @@ stars.forEach((star, index) => {
     if (star.classList.contains("is-found")) return;
 
     star.classList.add("is-found");
+    if (motion && !reducedMotion) {
+      motion.fromTo(star, { filter: "brightness(1)", boxShadow: "0 0 12px rgba(255,221,164,.12)" }, {
+        filter: "brightness(1.8)", boxShadow: "0 0 42px rgba(255,221,164,.72)",
+        duration: 0.38, yoyo: true, repeat: 1, ease: "sine.inOut",
+        onComplete: () => motion.set(star, { clearProps: "filter,boxShadow" })
+      });
+      motion.fromTo(lines[index], { strokeDashoffset: 100, opacity: 0 }, {
+        strokeDashoffset: 0, opacity: 0.7, duration: 1.05, ease: "power2.inOut"
+      });
+    }
     star.setAttribute("aria-pressed", "true");
     lines[index].classList.add("is-drawn");
     petals[index].classList.add("is-awake");
@@ -82,6 +106,14 @@ stars.forEach((star, index) => {
       message.textContent = "Mira lo que hiciste... convertiste siete lucecitas en algo precioso. ♡";
       reveal.hidden = false;
       reveal.classList.add("is-visible");
+      if (motion && !reducedMotion) {
+        motion.fromTo(reveal, { autoAlpha: 0, y: 28, scale: 0.94 }, {
+          autoAlpha: 1, y: 0, scale: 1, duration: 1.15, ease: "back.out(1.25)"
+        });
+        motion.fromTo(".bloom-core", { scale: 0.7 }, {
+          scale: 1.16, duration: 0.65, yoyo: true, repeat: 1, ease: "power2.out"
+        });
+      }
     }
   });
 });
