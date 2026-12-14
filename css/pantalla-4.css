@@ -182,3 +182,16 @@
 @media(prefers-reduced-motion:reduce) {
   .music-rain,.music-rain span { animation:none; }
 }
+
+
+/* Capa tsParticles. La lluvia CSS anterior queda como respaldo si la librería no carga. */
+.music-rain-particles {
+  position:absolute; z-index:1; inset:0; overflow:hidden; opacity:0;
+  pointer-events:none; transition:opacity 1s ease;
+}
+.music-rain-particles canvas { display:block; width:100% !important; height:100% !important; }
+.music-page[data-scene="night"] .music-rain-particles { opacity:1; }
+.music-page.has-particle-rain .music-rain { opacity:0 !important; }
+@media(prefers-reduced-motion:reduce) {
+  .music-rain-particles { display:none; }
+}
