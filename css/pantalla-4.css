@@ -224,7 +224,7 @@
 }
 .music-page .music-rain { z-index:2; }
 .music-page .music-rain-particles { z-index:2; }
-.music-page.is-final-night::after { z-index:1; }
+.music-page.is-final-night::after { z-index:0; }
 .music-page.is-final-night .music-shell { z-index:3; }
 .music-page.is-final-night .music-periods {
   opacity:.72 !important;
