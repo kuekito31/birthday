@@ -70,7 +70,7 @@ if (!reducedMotion) {
     window.setTimeout(() => {
       launchComet();
       scheduleComet();
-    }, 6500 + Math.random() * 8500);
+    }, 3500 + Math.random() * 4500);
   };
   window.setTimeout(scheduleComet, 2600);
 }
