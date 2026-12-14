@@ -27,6 +27,12 @@ let rainParticles = null;
 async function setupRainParticles() {
   if (reducedMotion || !window.tsParticles || typeof window.tsParticles.load !== "function") return;
   try {
+    // El bundle v4 expone loadFull, pero sus plugins deben registrarse antes de crear partículas.
+    if (typeof window.loadFull !== "function") {
+      throw new Error("No se encontró loadFull en el bundle local de tsParticles.");
+    }
+    await window.loadFull(window.tsParticles);
+
     rainParticles = await window.tsParticles.load({
       id: "music-rain-particles",
       options: {
