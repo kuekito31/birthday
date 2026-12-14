@@ -191,7 +191,51 @@
 }
 .music-rain-particles canvas { display:block; width:100% !important; height:100% !important; }
 .music-page[data-scene="night"] .music-rain-particles { opacity:1; }
-.music-page.has-particle-rain .music-rain { opacity:0 !important; }
+/* La lluvia CSS se mantiene visible como respaldo, incluso si tsParticles carga. */
 @media(prefers-reduced-motion:reduce) {
   .music-rain-particles { display:none; }
+}
+
+
+/* Correcciones de visibilidad y capas para la escena musical. */
+.music-page { isolation:isolate; }
+.music-page .music-sky-art { z-index:1; }
+.music-page .music-shell { position:relative; z-index:3; min-height:100svh; height:100%; }
+.music-page .music-heading,
+.music-page .music-periods,
+.music-page .music-stage,
+.music-page .music-status { position:relative; z-index:3; }
+.music-page .music-periods {
+  display:flex !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  flex:0 0 auto;
+  min-height:42px;
+}
+.music-page .music-period {
+  position:relative;
+  z-index:4;
+  display:inline-flex !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  min-height:38px;
+  cursor:pointer;
+  pointer-events:auto;
+}
+.music-page .music-rain { z-index:2; }
+.music-page .music-rain-particles { z-index:2; }
+.music-page.is-final-night::after { z-index:1; }
+.music-page.is-final-night .music-shell { z-index:3; }
+.music-page.is-final-night .music-periods {
+  opacity:.72 !important;
+  pointer-events:auto;
+}
+.music-page .music-cloud-list [hidden] { display:none !important; }
+.music-page .music-final[hidden] { display:none !important; }
+@media(max-height:620px) {
+  .music-page .music-shell { padding-top:10px; padding-bottom:76px; }
+  .music-page .music-heading { margin-bottom:7px; }
+  .music-page .music-title { font-size:clamp(1.7rem,4.2vw,3rem); }
+  .music-page .music-periods { margin:5px auto 8px; }
+  .music-page .song-cloud { min-height:145px; }
 }
