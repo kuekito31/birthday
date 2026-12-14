@@ -488,3 +488,92 @@ h1 span {
 @media (prefers-reduced-motion: reduce) {
   .floral-corner { animation: none; }
 }
+
+
+/* Pantalla 1 fija: abrir recuerdos sin desplazar el resto del contenido */
+.memory-page {
+  height: 100svh;
+  min-height: 100svh;
+  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  align-items: start;
+  padding: clamp(18px, 3vh, 30px) clamp(18px, 3vw, 34px);
+}
+.memory-content {
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  padding: 0;
+}
+.memory-heading { margin-bottom: clamp(14px, 2.5vh, 26px); }
+.memory-heading .eyebrow { margin-bottom: 10px; }
+.memory-intro { margin-top: 12px; }
+.memory-cards {
+  gap: clamp(10px, 2vw, 22px);
+  padding: 4px 4px 10px;
+}
+.memory-card {
+  position: relative;
+  overflow: visible;
+  backdrop-filter: none;
+}
+.memory-card__panel {
+  position: fixed;
+  z-index: 20;
+  top: 50%;
+  left: 50%;
+  width: min( min(88vw, 360px), calc(100vw - 36px));
+  max-height: min(82svh, 720px);
+  overflow-y: auto;
+  padding: 22px 20px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 24px;
+  background: rgba(255, 250, 253, .98);
+  box-shadow: 0 24px 90px rgba(91, 55, 86, .28);
+  transform: translate(-50%, -50%);
+  animation: panel-pop 220ms ease both;
+}
+.memory-photo { width: min(100%, 240px); }
+.message-panel { width: min( min(88vw, 390px), calc(100vw - 36px)); }
+.page-navigation { margin-top: clamp(12px, 2vh, 22px); }
+@keyframes panel-pop {
+  from { opacity: 0; scale: .96; }
+  to { opacity: 1; scale: 1; }
+}
+
+@media (max-width: 760px) {
+  .memory-page { padding: 18px 16px; }
+  .memory-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 100%;
+    gap: 8px;
+    margin: 0;
+  }
+  .memory-card--meri, .memory-card--kito, .memory-card--message { transform: none; }
+  .memory-card__toggle {
+    min-height: clamp(112px, 19vh, 150px);
+    align-items: center;
+    padding: 12px 6px;
+    text-align: center;
+  }
+  .memory-card__number { width: 28px; height: 28px; font-size: .68rem; }
+  .memory-card__name { font-size: clamp(1.05rem, 4vw, 1.8rem); }
+  .memory-card__hint { justify-content: center; gap: 4px; font-size: .65rem; }
+  .memory-card__hint span { font-size: 1rem; }
+  .memory-heading { margin-bottom: 16px; }
+  .memory-title { font-size: clamp(2.1rem, 8vw, 3.6rem); }
+  .memory-intro { font-size: .9rem; line-height: 1.45; }
+  .page-navigation { margin-top: 18px; }
+}
+@media (max-width: 420px) {
+  .memory-page { padding: 16px 12px; }
+  .memory-heading .eyebrow { font-size: .62rem; letter-spacing: .14em; }
+  .memory-title { font-size: clamp(1.85rem, 8vw, 2.7rem); }
+  .memory-intro { font-size: .82rem; }
+  .memory-card__toggle { min-height: 108px; }
+  .memory-card__name { font-size: 1rem; }
+  .memory-card__hint { font-size: .58rem; }
+  .page-navigation { gap: 5px; }
+  .nav-soft-button { padding: 7px 9px; font-size: .75rem; }
+  .page-indicator { font-size: .65rem; }
+}
