@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.OrbitRotation = void 0;
+const engine_1 = require("@tsparticles/engine");
+class OrbitRotation extends engine_1.ValueWithRandom {
+    value = 45;
+    load(data) {
+        if ((0, engine_1.isNull)(data)) {
+            return;
+        }
+        super.load(data);
+    }
+}
+exports.OrbitRotation = OrbitRotation;

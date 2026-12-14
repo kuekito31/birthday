@@ -1,0 +1,174 @@
+(function(g){g.__tsParticlesInternals=g.__tsParticlesInternals||{};g.__tsParticlesInternals.bundles=g.__tsParticlesInternals.bundles||{};g.__tsParticlesInternals.effects=g.__tsParticlesInternals.effects||{};g.__tsParticlesInternals.engine=g.__tsParticlesInternals.engine||{};g.__tsParticlesInternals.interactions=g.__tsParticlesInternals.interactions||{};g.__tsParticlesInternals.palettes=g.__tsParticlesInternals.palettes||{};g.__tsParticlesInternals.paths=g.__tsParticlesInternals.paths||{};g.__tsParticlesInternals.plugins=g.__tsParticlesInternals.plugins||{};g.__tsParticlesInternals.plugins=g.__tsParticlesInternals.plugins||{};g.__tsParticlesInternals.plugins.emittersShapes=g.__tsParticlesInternals.plugins.emittersShapes||{};g.__tsParticlesInternals.presets=g.__tsParticlesInternals.presets||{};g.__tsParticlesInternals.shapes=g.__tsParticlesInternals.shapes||{};g.__tsParticlesInternals.updaters=g.__tsParticlesInternals.updaters||{};g.__tsParticlesInternals.utils=g.__tsParticlesInternals.utils||{};g.__tsParticlesInternals.canvas=g.__tsParticlesInternals.canvas||{};g.__tsParticlesInternals.canvas=g.__tsParticlesInternals.canvas||{};g.__tsParticlesInternals.canvas.utils=g.__tsParticlesInternals.canvas.utils||{};g.__tsParticlesInternals.path=g.__tsParticlesInternals.path||{};g.__tsParticlesInternals.path=g.__tsParticlesInternals.path||{};g.__tsParticlesInternals.path.utils=g.__tsParticlesInternals.path.utils||{};var __tsProxyFactory=typeof Proxy!=="undefined"?function(obj){return new Proxy(obj,{get:function(target,key){if(!(key in target)){target[key]={};}return target[key];}});}:function(obj){return obj;};g.__tsParticlesInternals.bundles=__tsProxyFactory(g.__tsParticlesInternals.bundles);g.__tsParticlesInternals.effects=__tsProxyFactory(g.__tsParticlesInternals.effects);g.__tsParticlesInternals.interactions=__tsProxyFactory(g.__tsParticlesInternals.interactions);g.__tsParticlesInternals.palettes=__tsProxyFactory(g.__tsParticlesInternals.palettes);g.__tsParticlesInternals.paths=__tsProxyFactory(g.__tsParticlesInternals.paths);g.__tsParticlesInternals.plugins=__tsProxyFactory(g.__tsParticlesInternals.plugins);g.__tsParticlesInternals.plugins.emittersShapes=__tsProxyFactory(g.__tsParticlesInternals.plugins.emittersShapes);g.__tsParticlesInternals.presets=__tsProxyFactory(g.__tsParticlesInternals.presets);g.__tsParticlesInternals.shapes=__tsProxyFactory(g.__tsParticlesInternals.shapes);g.__tsParticlesInternals.updaters=__tsProxyFactory(g.__tsParticlesInternals.updaters);g.__tsParticlesInternals.utils=__tsProxyFactory(g.__tsParticlesInternals.utils);g.__tsParticlesInternals.canvas=__tsProxyFactory(g.__tsParticlesInternals.canvas);g.__tsParticlesInternals.path=__tsProxyFactory(g.__tsParticlesInternals.path);})(typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined"?window:this);
+(function (g) {
+/* External Interaction v4.6.0 */
+g.__tsParticlesInternals = g.__tsParticlesInternals || {};
+g.__tsParticlesInternals.interactions = g.__tsParticlesInternals.interactions || {};
+(function (exports, pluginInteractivity, engine) {
+    'use strict';
+
+    class Cannon {
+        drawVector = true;
+        maxDragDistance = 0;
+        maxParticles = 200;
+        minParticles = 5;
+        particleFactor = 0.2;
+        spread = 30;
+        vectorColor = "#ffffff80";
+        velocityFactor = 0.5;
+        load(data) {
+            if (!data) {
+                return;
+            }
+            engine.loadProperty(this, "spread", data.spread);
+            engine.loadProperty(this, "velocityFactor", data.velocityFactor);
+            engine.loadProperty(this, "particleFactor", data.particleFactor);
+            engine.loadProperty(this, "minParticles", data.minParticles);
+            engine.loadProperty(this, "maxParticles", data.maxParticles);
+            engine.loadProperty(this, "maxDragDistance", data.maxDragDistance);
+            engine.loadProperty(this, "drawVector", data.drawVector);
+            engine.loadProperty(this, "vectorColor", data.vectorColor);
+        }
+    }
+
+    var CannonState;
+    (function (CannonState) {
+        CannonState[CannonState["idle"] = 0] = "idle";
+        CannonState[CannonState["aiming"] = 1] = "aiming";
+        CannonState[CannonState["fired"] = 2] = "fired";
+    })(CannonState || (CannonState = {}));
+    const cannonMode = "cannon", minAngle = 0, powerRadiusMin = 4, powerRadiusMaxDenominator = 20, powerRadiusMaxFactor = engine.identity / powerRadiusMaxDenominator, minTapsLength = 2, piDeg = 180, minDistance = 0;
+    function angleRad(x0, y0, x1, y1) {
+        return Math.atan2(y1 - y0, x1 - x0);
+    }
+    class Cannoner extends pluginInteractivity.ExternalInteractorBase {
+        maxDistance = 0;
+        #data;
+        #gesture = {
+            origin: engine.Vector.origin,
+            current: engine.Vector.origin,
+            active: false,
+        };
+        #lastDownPosition = undefined;
+        #state = CannonState.idle;
+        constructor(container) {
+            super(container);
+        }
+        clear(_particle, _delta) {
+        }
+        init() {
+            const options = this.container.actualOptions.interactivity?.modes.cannon ?? new Cannon();
+            this.#data = {
+                spread: engine.degToRad(options.spread),
+                maxDragDistance: options.maxDragDistance,
+                velocityFactor: options.velocityFactor,
+                particleFactor: options.particleFactor,
+                minParticles: options.minParticles,
+                maxParticles: options.maxParticles,
+                drawVector: options.drawVector,
+                vectorColor: options.vectorColor,
+            };
+        }
+        interact(interactivityData, _delta) {
+            const mouse = interactivityData.mouse, mousePos = mouse.position, clicking = mouse.clicking, downPos = mouse.downPosition;
+            if (clicking && downPos && downPos !== this.#lastDownPosition && this.#state === CannonState.idle) {
+                this.#lastDownPosition = downPos;
+                this.#gesture = {
+                    origin: { x: downPos.x, y: downPos.y },
+                    current: { x: downPos.x, y: downPos.y },
+                    active: true,
+                };
+                this.#state = CannonState.aiming;
+            }
+            if (this.#state === CannonState.aiming && mousePos) {
+                this.#gesture.current = { x: mousePos.x, y: mousePos.y };
+                this.#drawVector();
+            }
+            if (!clicking && this.#state === CannonState.aiming) {
+                this.#gesture.active = false;
+                this.#fire();
+                this.#state = CannonState.idle;
+            }
+        }
+        isEnabled(interactivityData) {
+            const container = this.container, events = container.actualOptions.interactivity?.events;
+            if (!events?.onClick.enable) {
+                return false;
+            }
+            const modes = events.onClick.mode, modeEnabled = Array.isArray(modes) ? modes.includes(cannonMode) : modes === cannonMode;
+            if (!modeEnabled) {
+                return false;
+            }
+            return this.#state !== CannonState.idle || interactivityData.mouse.clicking;
+        }
+        loadModeOptions(options, ...sources) {
+            engine.loadOptionProperty(options, "cannon", Cannon, ...sources);
+        }
+        reset(_interactivityData, _particle) {
+        }
+        #drawVector() {
+            this.container.canvas.render.draw(ctx => {
+                const opts = this.#data;
+                if (!opts) {
+                    return;
+                }
+                const { origin, current } = this.#gesture, pxRatio = this.container.retina.pixelRatio, dragDist = engine.getDistance(origin, current), clampedDist = opts.maxDragDistance > engine.none ? Math.min(dragDist, opts.maxDragDistance * pxRatio) : dragDist, clampRatio = dragDist > minDistance ? clampedDist / dragDist : minDistance, clampedX = origin.x + (current.x - origin.x) * clampRatio, clampedY = origin.y + (current.y - origin.y) * clampRatio;
+                ctx.save();
+                ctx.strokeStyle = opts.vectorColor;
+                ctx.lineWidth = engine.double * pxRatio;
+                ctx.beginPath();
+                ctx.moveTo(origin.x, origin.y);
+                ctx.lineTo(clampedX, clampedY);
+                ctx.stroke();
+                const radius = Math.max(powerRadiusMin, clampedDist * powerRadiusMaxFactor) * pxRatio;
+                ctx.beginPath();
+                ctx.arc(origin.x, origin.y, radius, minAngle, engine.doublePI);
+                ctx.strokeStyle = opts.vectorColor;
+                ctx.lineWidth = engine.double * pxRatio;
+                ctx.stroke();
+                ctx.restore();
+            });
+        }
+        #fire() {
+            const opts = this.#data;
+            if (!opts) {
+                return;
+            }
+            const { origin, current } = this.#gesture, pxRatio = this.container.retina.pixelRatio, dist = engine.getDistance(origin, current), dragLength = opts.maxDragDistance > engine.none ? Math.min(dist, opts.maxDragDistance * pxRatio) : dist;
+            if (dragLength < minTapsLength) {
+                return;
+            }
+            const pxRatioFactor = engine.identity / pxRatio, launchAngle = angleRad(current.x, current.y, origin.x, origin.y), velocity = dragLength * pxRatioFactor * opts.velocityFactor, count = Math.min(opts.maxParticles, Math.max(opts.minParticles, Math.round(dragLength * opts.particleFactor))), toDeg = piDeg / Math.PI;
+            for (let i = 0; i < count; i++) {
+                const spreadAngle = launchAngle + engine.getRandomInRange(-opts.spread, opts.spread), speed = engine.getRandomInRange(velocity * engine.quarter, velocity);
+                this.container.particles.addParticle(origin, {
+                    move: {
+                        enable: true,
+                        speed,
+                        direction: spreadAngle * toDeg,
+                    },
+                });
+            }
+        }
+    }
+
+    async function loadExternalCannonInteraction(engine) {
+        engine.checkVersion("4.6.0");
+        await engine.pluginManager.register((e) => {
+            pluginInteractivity.ensureInteractivityPluginLoaded(e);
+            e.pluginManager.addInteractor?.("externalCannon", container => {
+                return Promise.resolve(new Cannoner(container));
+            });
+        });
+    }
+
+    const globalObject = globalThis;
+    globalObject.__tsParticlesInternals = globalObject.__tsParticlesInternals ?? {};
+    globalObject.loadExternalCannonInteraction = loadExternalCannonInteraction;
+
+    exports.Cannon = Cannon;
+    exports.loadExternalCannonInteraction = loadExternalCannonInteraction;
+
+})(g.__tsParticlesInternals.interactions.externalCannon = g.__tsParticlesInternals.interactions.externalCannon || {}, g.__tsParticlesInternals.plugins.interactivity, g.__tsParticlesInternals.engine);
+})(typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : self);
+
+Object.assign(globalThis.window || globalThis, { loadExternalCannonInteraction: (globalThis.__tsParticlesInternals.interactions.externalCannon || {}).loadExternalCannonInteraction });
