@@ -25,7 +25,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 let rainParticles = null;
 
 async function setupRainParticles() {
-  if (!window.tsParticles || typeof window.tsParticles.load !== "function") return;
+  if (reducedMotion || !window.tsParticles || typeof window.tsParticles.load !== "function") return;
   try {
     rainParticles = await window.tsParticles.load({
       id: "music-rain-particles",
