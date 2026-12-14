@@ -44,7 +44,7 @@ body { min-height: 100vh; }
   border-radius: 34px;
   box-shadow: 0 24px 80px rgba(155, 91, 145, .16), inset 0 1px 0 white;
   backdrop-filter: blur(12px);
-  animation: card-arrive 900ms cubic-bezier(.2,.8,.2,1) both;
+  animation: none;
 }
 
 .eyebrow {
@@ -114,6 +114,18 @@ h1 span {
   color: #b17b9c;
   font-size: .82rem;
   letter-spacing: .04em;
+}
+
+.birthday-particles {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.birthday-particles canvas {
+  display: block;
+  pointer-events: none !important;
 }
 
 .balloon-field {
