@@ -1269,13 +1269,6 @@ h1 span {
   .constellation-title { font-size: clamp(1.85rem, 8vw, 2.8rem); }
   .constellation-intro { max-width: 34ch; font-size: .8rem; }
   .moon-garden { width: clamp(205px, 34vh, 265px); margin-top: 10px; }
-  .wish-star--1 { left: 12%; top: 34%; }
-  .wish-star--2 { left: 79%; top: 33%; }
-  .wish-star--3 { left: 4%; top: 57%; }
-  .wish-star--4 { left: 85%; top: 57%; }
-  .wish-star--5 { left: 16%; top: 77%; }
-  .wish-star--6 { left: 78%; top: 77%; }
-  .wish-star--7 { left: 50%; top: 18%; }
   .constellation-reveal { bottom: 82px; max-height: 29svh; padding: 14px 18px 16px; }
   .constellation-reveal p:not(.reveal-overline) { font-size: .78rem; }
   .constellation-navigation { width: calc(100% - 32px); }
