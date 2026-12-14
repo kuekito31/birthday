@@ -1706,3 +1706,38 @@ body > .memory-card__panel.message-panel {
     padding: 19px 17px 20px;
   }
 }
+
+
+/* Presentación definitiva de Pantalla 1: recuerdos desplegables en su tarjeta. */
+body > .memory-backdrop { display: none !important; }
+body > .memory-card__panel { display: none !important; }
+.memory-card__panel,
+.memory-card__panel.message-panel {
+  position: static;
+  z-index: auto;
+  top: auto;
+  left: auto;
+  display: block;
+  width: auto;
+  max-height: none;
+  overflow: visible;
+  margin: 0 14px 18px;
+  padding: 0 4px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  animation: panel-arrive 240ms ease both;
+}
+.memory-card__panel[hidden] { display: none !important; }
+.memory-card__panel.message-panel {
+  margin: 0 10px 14px;
+  padding: 18px 20px 22px;
+}
+.memory-card.is-open { overflow: visible; }
+.memory-card__panel .memory-photo { margin: 0 auto 12px; }
+@media (max-width: 760px) {
+  .memory-card__panel { margin: 0 8px 14px; padding: 0 2px 2px; }
+  .memory-card__panel.message-panel { margin: 0 4px 12px; padding: 16px 12px 18px; }
+}
