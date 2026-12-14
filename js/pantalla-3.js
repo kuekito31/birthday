@@ -21,6 +21,46 @@ const wishes = [
 
 let found = 0;
 
+// Ambient details: tiny stars stay decorative and never block the seven clickable wishes.
+const decoration = document.querySelector("#sky-decoration");
+const cometLayer = document.querySelector("#comet-layer");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (decoration) {
+  const tinyStars = Array.from({ length: 42 }, (_, index) => {
+    const star = document.createElement("span");
+    const type = index % 5 === 0 ? "sparkle" : index % 3 === 0 ? "glow" : "dot";
+    star.className = `sky-speck sky-speck--${type}`;
+    star.style.setProperty("--x", `${(index * 37 + 11) % 97 + 1}%`);
+    star.style.setProperty("--y", `${(index * 53 + 7) % 91 + 4}%`);
+    star.style.setProperty("--delay", `${(index % 11) * -0.43}s`);
+    star.style.setProperty("--size", `${index % 5 === 0 ? 5 : index % 3 === 0 ? 3 : 2}px`);
+    decoration.appendChild(star);
+    return star;
+  });
+}
+
+function launchComet() {
+  if (!cometLayer || reducedMotion || document.hidden) return;
+  const comet = document.createElement("span");
+  comet.className = "shooting-comet";
+  comet.style.setProperty("--comet-top", `${8 + Math.random() * 58}%`);
+  comet.style.setProperty("--comet-left", `${48 + Math.random() * 42}%`);
+  comet.style.setProperty("--comet-duration", `${700 + Math.random() * 500}ms`);
+  cometLayer.appendChild(comet);
+  window.setTimeout(() => comet.remove(), 1500);
+}
+
+if (!reducedMotion) {
+  const scheduleComet = () => {
+    window.setTimeout(() => {
+      launchComet();
+      scheduleComet();
+    }, 6500 + Math.random() * 8500);
+  };
+  window.setTimeout(scheduleComet, 2600);
+}
+
 stars.forEach((star, index) => {
   star.addEventListener("click", () => {
     if (star.classList.contains("is-found")) return;
@@ -46,6 +86,6 @@ stars.forEach((star, index) => {
   });
 });
 
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (reducedMotion) {
   document.documentElement.classList.add("reduce-constellation-motion");
 }
