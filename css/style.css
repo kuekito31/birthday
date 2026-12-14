@@ -1580,3 +1580,24 @@ h1 span {
 @media (prefers-reduced-motion: reduce) {
   .memory-photo, .memory-photo img { transition: none; }
 }
+
+
+/* Estados claros al interactuar con las tarjetas de recuerdos. */
+.memory-card__toggle { -webkit-tap-highlight-color: transparent; }
+.memory-card__toggle:focus-visible {
+  outline: 3px solid rgba(190,132,177,.72);
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+.memory-card__hint > span {
+  display: inline-block;
+  transition: transform 260ms ease;
+}
+.memory-card.is-open .memory-card__hint > span { transform: rotate(45deg); }
+.memory-card.is-open {
+  z-index: 3;
+  box-shadow: 0 20px 48px rgba(130,91,123,.18), inset 0 1px 0 #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .memory-card__hint > span { transition: none; }
+}
