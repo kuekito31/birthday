@@ -49,11 +49,13 @@ async function setupRainParticles() {
         interactivity: { events: { onHover: { enable: false }, onClick: { enable: false } } }
       }
     });
-    page.classList.add("has-particle-rain");
+    // Mantener siempre la lluvia CSS: si el canvas no pinta por alguna razón,
+    // la escena conserva el efecto sin depender de la librería.
     if (activeScene === "night") rainParticles.play();
     else rainParticles.pause();
   } catch (error) {
     console.warn("No se pudo iniciar tsParticles; se conservará la lluvia CSS.", error);
+    rainParticles = null;
   }
 }
 
@@ -167,6 +169,7 @@ function changeScene(scene) {
   if (!sceneCopy[scene]) return;
   activeScene = scene;
   page.dataset.scene = scene;
+  page.setAttribute("data-scene", scene);
   sceneButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.sceneButton === scene)));
 
   const [heading, description, eyebrow] = sceneCopy[scene];
