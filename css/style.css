@@ -219,3 +219,214 @@ h1 span {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Pantalla 1: tarjetas desplegables y navegación */
+.memory-page {
+  overflow-x: hidden;
+  overflow-y: auto;
+  align-items: start;
+  background:
+    radial-gradient(ellipse at 12% 12%, rgba(255,255,255,.96), transparent 32%),
+    radial-gradient(ellipse at 88% 80%, rgba(190,235,216,.62), transparent 38%),
+    linear-gradient(135deg, #fff4f8 0%, #fce5ef 48%, #e9f6ef 100%);
+}
+.memory-content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 1040px);
+  margin: auto;
+  padding: clamp(12px, 3vw, 28px) 0;
+}
+.memory-heading { text-align: center; margin: 0 auto 34px; }
+.memory-heading .eyebrow { margin-bottom: 15px; }
+.memory-title {
+  max-width: 900px;
+  font-size: clamp(2.5rem, 7vw, 5.2rem);
+}
+.memory-title span {
+  color: #69a98d;
+  text-shadow: 0 2px 0 #fff, 0 5px 20px rgba(105,169,141,.3), 0 0 38px rgba(168,223,206,.7);
+}
+.memory-intro {
+  max-width: 54ch;
+  margin: 22px auto 0;
+  color: #82677a;
+  line-height: 1.7;
+}
+.memory-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(14px, 2.5vw, 26px);
+  padding: 12px 4px 26px;
+}
+.memory-card {
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 25px;
+  background: rgba(255,255,255,.68);
+  box-shadow: 0 16px 42px rgba(130,91,123,.13), inset 0 1px 0 #fff;
+  backdrop-filter: blur(12px);
+  transition: transform 240ms ease, box-shadow 240ms ease, background 240ms ease;
+}
+.memory-card--meri { transform: rotate(-2deg) translateY(8px); }
+.memory-card--kito { transform: rotate(1.8deg) translateY(-5px); }
+.memory-card--message { transform: rotate(-1deg) translateY(15px); }
+.memory-card--meri:hover, .memory-card--meri.is-open { transform: rotate(-1deg) translateY(0); }
+.memory-card--kito:hover, .memory-card--kito.is-open { transform: rotate(1deg) translateY(0); }
+.memory-card--message:hover, .memory-card--message.is-open { transform: rotate(0) translateY(0); }
+.memory-card.is-open { box-shadow: 0 22px 48px rgba(105,150,127,.2), inset 0 1px 0 #fff; }
+.memory-card__toggle {
+  display: flex;
+  width: 100%;
+  min-height: 176px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 22px;
+  color: #76546d;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+.memory-card__toggle:focus-visible { outline: 3px solid #79b99a; outline-offset: -5px; border-radius: 22px; }
+.memory-card__number {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: #fff;
+  font-size: .76rem;
+  font-weight: 800;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e98db4, #b9a2e8);
+  box-shadow: 0 5px 14px rgba(190,115,160,.22);
+}
+.memory-card--kito .memory-card__number { background: linear-gradient(135deg, #8cc9aa, #b7dca9); }
+.memory-card--message .memory-card__number { background: linear-gradient(135deg, #e8a3b9, #8dc8aa); }
+.memory-card__name {
+  display: block;
+  color: #a4517e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  text-shadow: 0 3px 16px rgba(218,101,154,.18);
+}
+.memory-card--kito .memory-card__name { color: #579477; }
+.memory-card--message .memory-card__name { color: #a46b9d; }
+.memory-card__hint {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  color: #987b91;
+  font-size: .82rem;
+}
+.memory-card__hint span { color: #76ad91; font-size: 1.25rem; transition: transform 200ms ease; }
+.memory-card.is-open .memory-card__hint span { transform: rotate(45deg); }
+.memory-card__panel {
+  padding: 0 18px 20px;
+  animation: panel-arrive 300ms ease both;
+}
+.memory-card__panel[hidden] { display: none; }
+.memory-photo {
+  position: relative;
+  display: grid;
+  width: min(100%, 240px);
+  aspect-ratio: 4 / 5;
+  margin: 0 auto;
+  overflow: hidden;
+  place-items: center;
+  border: 5px solid rgba(255,255,255,.92);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fce1ec, #e1f3e9);
+  box-shadow: 0 10px 25px rgba(110,91,112,.14);
+}
+.memory-photo img {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-placeholder {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #8aaf98;
+  text-align: center;
+  background: radial-gradient(circle at 25% 20%, #fff, transparent 48%), linear-gradient(145deg, #fce4ee, #e2f3e8);
+}
+.photo-placeholder span { font-size: 3rem; color: #d887ad; }
+.photo-placeholder small { max-width: 15ch; padding: 0 12px; line-height: 1.5; }
+.memory-photo.photo-missing img { display: none; }
+.memory-card__caption {
+  margin: 14px 2px 0;
+  color: #8b7183;
+  font-size: .9rem;
+  line-height: 1.6;
+  text-align: center;
+}
+.message-panel {
+  padding: 2px 22px 23px;
+  color: #80677b;
+  line-height: 1.8;
+  text-align: center;
+}
+.message-panel p { margin: 10px 0 15px; }
+.message-heart { display: block; color: #d77da5; font-size: 2.4rem; animation: heart-beat 1.8s ease-in-out infinite; }
+.message-signature { display: block; margin-top: 18px; color: #69a98d; font-family: Georgia, serif; font-style: italic; }
+.page-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 600px;
+  margin: 30px auto 0;
+}
+.nav-soft-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  color: #8b6682;
+  font-size: .88rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 999px;
+  background: rgba(255,255,255,.52);
+  box-shadow: 0 5px 16px rgba(130,91,123,.08);
+  transition: transform 180ms ease, background 180ms ease;
+}
+.nav-soft-button:hover { transform: translateY(-2px); background: rgba(255,255,255,.86); }
+.nav-soft-button--next { color: #548c70; }
+.page-indicator { display: flex; align-items: center; gap: 9px; color: #a48a9e; font-size: .75rem; letter-spacing: .12em; }
+.page-indicator i { width: 28px; height: 1px; background: #b8d9c5; }
+.memory-leaf { position: absolute; z-index: 1; color: rgba(106,171,139,.35); pointer-events: none; }
+.memory-leaf--one { top: 12%; left: 4%; font-size: 5rem; transform: rotate(-25deg); }
+.memory-leaf--two { right: 5%; bottom: 13%; font-size: 4rem; }
+@keyframes panel-arrive { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes heart-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+@media (max-width: 760px) {
+  .memory-cards { grid-template-columns: minmax(0, 1fr); max-width: 480px; margin: 0 auto; gap: 18px; }
+  .memory-card--meri, .memory-card--kito, .memory-card--message { transform: none; }
+  .memory-card__toggle { min-height: 132px; }
+  .memory-heading { margin-bottom: 22px; }
+  .memory-leaf--one { left: -18px; top: 8%; }
+  .memory-leaf--two { right: -12px; bottom: 8%; }
+}
+@media (max-width: 420px) {
+  .page-navigation { gap: 6px; }
+  .nav-soft-button { padding: 8px 11px; font-size: .8rem; }
+  .page-indicator { gap: 5px; }
+}
