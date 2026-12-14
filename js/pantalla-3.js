@@ -26,7 +26,7 @@ let found = 0;
 const decoration = document.querySelector("#sky-decoration");
 const cometLayer = document.querySelector("#comet-layer");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-// GSAP mejora las entradas y las respuestas visuales; si el CDN no carga,
+// GSAP mejora las entradas y las respuestas visuales; si el archivo local no carga,
 // las interacciones originales con CSS siguen funcionando normalmente.
 const motion = window.gsap || null;
 if (motion && !reducedMotion) {
