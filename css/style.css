@@ -1471,3 +1471,112 @@ h1 span {
   .memory-page::before, .memory-page::after, .memory-leaf { animation: none; }
   .memory-card, .memory-card__number, .memory-photo img { transition: none; }
 }
+
+
+/* Identidad propia para cada recuerdo y acabado tipo fotografía impresa. */
+.memory-card::before {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 18%;
+  left: 18%;
+  height: 3px;
+  content: "";
+  border-radius: 0 0 99px 99px;
+  background: linear-gradient(90deg, transparent, #e8a0bf, transparent);
+  opacity: .8;
+  pointer-events: none;
+}
+.memory-card--kito::before { background: linear-gradient(90deg, transparent, #9ac9a9, transparent); }
+.memory-card--message::before { background: linear-gradient(90deg, transparent, #c1a2df, transparent); }
+.memory-card--meri .memory-card__toggle { background: radial-gradient(ellipse at 92% 12%, rgba(247,205,222,.36), transparent 48%); }
+.memory-card--kito .memory-card__toggle { background: radial-gradient(ellipse at 92% 12%, rgba(190,225,198,.38), transparent 48%); }
+.memory-card--message .memory-card__toggle { background: radial-gradient(ellipse at 92% 12%, rgba(218,198,235,.42), transparent 48%); }
+.memory-card--meri .memory-card__number { box-shadow: 0 0 0 5px rgba(233,141,180,.12), 0 5px 14px rgba(190,115,160,.22); }
+.memory-card--kito .memory-card__number { box-shadow: 0 0 0 5px rgba(140,201,170,.16), 0 5px 14px rgba(110,160,130,.18); }
+.memory-card--message .memory-card__number { box-shadow: 0 0 0 5px rgba(184,162,220,.16), 0 5px 14px rgba(150,120,180,.18); }
+
+.memory-photo {
+  width: min(100%, 250px);
+  aspect-ratio: 4 / 5;
+  padding: 9px 9px 34px;
+  border: 0;
+  border-radius: 5px;
+  background: #fffdfd;
+  box-shadow: 0 13px 28px rgba(95,70,91,.2), 0 2px 5px rgba(95,70,91,.1);
+  transform: rotate(-1deg);
+}
+.memory-card--kito .memory-photo { transform: rotate(1deg); }
+.memory-photo::after {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  color: #b17a9b;
+  content: "Meri ♡";
+  font-family: Georgia, serif;
+  font-size: .88rem;
+  font-style: italic;
+  text-align: center;
+  letter-spacing: .04em;
+}
+.memory-card--kito .memory-photo::after { color: #78a98a; content: "Kito ♡"; }
+.memory-photo img,
+.memory-photo .photo-placeholder {
+  inset: 9px 9px 34px;
+  width: calc(100% - 18px);
+  height: calc(100% - 43px);
+  border-radius: 2px;
+}
+.memory-photo img { object-fit: cover; }
+.memory-photo .photo-placeholder { gap: 7px; }
+.memory-photo .photo-placeholder span { font-size: 2.6rem; }
+.memory-photo .photo-placeholder small { font-size: .7rem; }
+.memory-photo.photo-missing img { display: none; }
+
+.message-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(222,190,211,.7);
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(255,255,255,.98), transparent 38%),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(207,177,199,.14) 32px),
+    linear-gradient(145deg, #fffdfd, #fff7fb);
+  box-shadow: inset 0 0 0 5px rgba(255,255,255,.72), 0 10px 24px rgba(130,91,123,.1);
+}
+.message-panel::before {
+  display: block;
+  margin: 0 auto 10px;
+  color: #b58aa9;
+  content: "UNA CARTITA PARA TI";
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+.message-heart {
+  margin-bottom: 3px;
+  text-shadow: 0 4px 14px rgba(215,125,165,.2);
+}
+.message-panel p {
+  max-width: 34ch;
+  margin-right: auto;
+  margin-left: auto;
+  color: #80677b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: .96rem;
+  line-height: 1.85;
+}
+.message-signature {
+  padding-top: 12px;
+  border-top: 1px solid rgba(215,145,180,.24);
+  font-size: .95rem;
+}
+@media (max-width: 520px) {
+  .memory-photo { width: min(100%, 230px); }
+  .message-panel { padding: 17px 18px 20px; }
+  .message-panel p { font-size: .9rem; line-height: 1.72; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .memory-photo, .memory-photo img { transition: none; }
+}
