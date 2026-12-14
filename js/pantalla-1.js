@@ -1,8 +1,14 @@
 // Interacciones y pequeños movimientos de la Pantalla 1.
 const cards = [...document.querySelectorAll(".memory-card")];
+const page = document.querySelector(".memory-page");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canAnimate = !reduceMotion && typeof window.gsap !== "undefined";
 let activeCard = null;
+
+const backdrop = document.createElement("div");
+backdrop.className = "memory-backdrop";
+backdrop.setAttribute("aria-hidden", "true");
+page.append(backdrop);
 
 if (canAnimate) {
   const intro = window.gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -16,30 +22,46 @@ if (canAnimate) {
     .from(".page-navigation", { y: 10, opacity: 0, duration: 0.45 }, "-=0.25");
 }
 
-function setCardState(card, isOpen) {
+function closeActiveCard(restoreFocus = true) {
+  if (!activeCard) return;
+  const card = activeCard;
   const toggle = card.querySelector(".memory-card__toggle");
   const panel = card.querySelector(".memory-card__panel");
-  toggle.setAttribute("aria-expanded", String(isOpen));
-  card.classList.toggle("is-open", isOpen);
+  activeCard = null;
+  toggle.setAttribute("aria-expanded", "false");
+  card.classList.remove("is-open");
+  backdrop.classList.remove("is-visible");
 
-  if (isOpen) {
-    panel.hidden = false;
-    if (canAnimate) {
-      window.gsap.fromTo(panel,
-        { opacity: 0, scale: 0.94, y: 8 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(1.25)", clearProps: "transform" }
-      );
-    }
-  } else if (canAnimate && !panel.hidden) {
+  const finish = () => {
+    panel.hidden = true;
+    if (canAnimate) window.gsap.set(panel, { clearProps: "opacity,transform" });
+    if (restoreFocus) toggle.focus();
+  };
+
+  if (canAnimate) {
     window.gsap.to(panel, {
-      opacity: 0, scale: 0.97, y: 5, duration: 0.2, ease: "power2.in",
-      onComplete: () => {
-        panel.hidden = true;
-        window.gsap.set(panel, { clearProps: "opacity,transform" });
-      }
+      opacity: 0, scale: 0.97, y: 8, duration: 0.2, ease: "power2.in",
+      onComplete: finish
     });
   } else {
-    panel.hidden = true;
+    finish();
+  }
+}
+
+function openCard(card) {
+  const toggle = card.querySelector(".memory-card__toggle");
+  const panel = card.querySelector(".memory-card__panel");
+  activeCard = card;
+  toggle.setAttribute("aria-expanded", "true");
+  card.classList.add("is-open");
+  panel.hidden = false;
+  backdrop.classList.add("is-visible");
+
+  if (canAnimate) {
+    window.gsap.fromTo(panel,
+      { opacity: 0, scale: 0.94, y: 12 },
+      { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(1.25)", clearProps: "transform" }
+    );
   }
 }
 
@@ -49,16 +71,12 @@ cards.forEach((card) => {
   const photo = card.querySelector(".memory-photo");
 
   toggle.addEventListener("click", () => {
-    const shouldOpen = toggle.getAttribute("aria-expanded") !== "true";
-
-    if (shouldOpen) {
-      if (activeCard && activeCard !== card) setCardState(activeCard, false);
-      activeCard = card;
-      setCardState(card, true);
-    } else {
-      setCardState(card, false);
-      activeCard = null;
+    if (activeCard === card) {
+      closeActiveCard(false);
+      return;
     }
+    if (activeCard) closeActiveCard(false);
+    openCard(card);
   });
 
   if (image && photo) {
@@ -68,11 +86,7 @@ cards.forEach((card) => {
   }
 });
 
-// Escape cierra el recuerdo abierto y devuelve el foco a su tarjeta.
+backdrop.addEventListener("click", () => closeActiveCard());
 document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape" || !activeCard) return;
-  const cardToClose = activeCard;
-  activeCard = null;
-  setCardState(cardToClose, false);
-  cardToClose.querySelector(".memory-card__toggle").focus();
+  if (event.key === "Escape" && activeCard) closeActiveCard();
 });
