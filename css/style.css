@@ -1284,3 +1284,103 @@ h1 span {
   .wish-star { animation: none; }
   .bloom-petal, .constellation-reveal, .star-progress-track span { transition: none; }
 }
+
+
+/* Cielo vivo: polvo de estrellas, destellos y cometas fugaces. */
+.constellation-sky {
+  z-index: 3;
+}
+.constellation-heading {
+  pointer-events: none;
+}
+.wish-star--7 { left: 50%; top: 35%; animation-delay: -2.8s; }
+.sky-decoration,
+.comet-layer {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sky-speck {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff4d8;
+  opacity: .5;
+  transform: translate(-50%, -50%);
+}
+.sky-speck--dot {
+  box-shadow: 0 0 5px rgba(255,239,207,.7);
+}
+.sky-speck--glow {
+  background: #d9d0ff;
+  box-shadow: 0 0 8px 2px rgba(194,180,255,.45), 0 0 18px rgba(194,180,255,.22);
+  animation: speck-twinkle 3.4s ease-in-out var(--delay) infinite;
+}
+.sky-speck--sparkle {
+  width: calc(var(--size) * 1.8);
+  height: calc(var(--size) * 1.8);
+  background: transparent;
+  opacity: .72;
+  animation: speck-twinkle 2.7s ease-in-out var(--delay) infinite;
+}
+.sky-speck--sparkle::before,
+.sky-speck--sparkle::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  content: "";
+  border-radius: 99px;
+  background: #fff0cf;
+  box-shadow: 0 0 8px rgba(255,230,183,.8);
+  transform: translate(-50%, -50%);
+}
+.sky-speck--sparkle::before { width: 1px; height: 100%; }
+.sky-speck--sparkle::after { width: 100%; height: 1px; }
+.shooting-comet {
+  position: absolute;
+  top: var(--comet-top);
+  left: var(--comet-left);
+  width: clamp(70px, 11vw, 130px);
+  height: 2px;
+  border-radius: 99px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,238,199,.15) 25%, #fff4d8 100%);
+  box-shadow: 0 0 8px rgba(255,235,190,.85), 0 0 18px rgba(198,184,255,.45);
+  transform: rotate(-32deg);
+  transform-origin: right center;
+  animation: comet-flight var(--comet-duration) ease-out forwards;
+}
+.shooting-comet::after {
+  position: absolute;
+  top: 50%;
+  right: -2px;
+  width: 5px;
+  height: 5px;
+  content: "";
+  border-radius: 50%;
+  background: #fff9e8;
+  box-shadow: 0 0 10px 3px rgba(255,237,194,.9);
+  transform: translateY(-50%);
+}
+@keyframes speck-twinkle {
+  0%, 100% { opacity: .28; transform: translate(-50%, -50%) scale(.72); }
+  50% { opacity: .95; transform: translate(-50%, -50%) scale(1.35); }
+}
+@keyframes comet-flight {
+  0% { opacity: 0; transform: translate3d(0,0,0) rotate(-32deg) scaleX(.25); }
+  15% { opacity: .95; }
+  100% { opacity: 0; transform: translate3d(-42vw,42vh,0) rotate(-32deg) scaleX(1); }
+}
+@media (max-width: 600px) {
+  .wish-star--7 { left: 50%; top: 34%; }
+  .sky-speck--sparkle { opacity: .55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-speck--glow, .sky-speck--sparkle { animation: none; }
+  .shooting-comet { display: none; }
+}
