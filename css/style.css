@@ -910,6 +910,16 @@ h1 span {
 }
 .reason-back:hover { background: rgba(255,255,255,.9); }
 
+/* Navegación uniforme también en Pantalla 2 */
+.reason-content { padding-bottom: 76px; }
+.reason-navigation { justify-content: space-between; }
+.nav-end-label { cursor: default; opacity: .72; }
+@media (max-width: 420px) {
+  .reason-navigation { gap: 5px; }
+  .reason-navigation .nav-soft-button { padding: 7px 9px; font-size: .75rem; }
+  .reason-navigation .page-indicator { font-size: .65rem; }
+}
+
 /* Flores grandes y difuminadas: decoran el fondo sin competir con las tarjetas. */
 .flower-particle {
   opacity: 0;
