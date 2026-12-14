@@ -616,3 +616,31 @@ h1 span {
   .message-panel { margin: 0; padding: 0 14px 18px; }
   .memory-photo { width: min(100%, 210px); }
 }
+
+
+/* Navegación de páginas anclada al borde inferior */
+.memory-content {
+  padding-bottom: 76px;
+}
+.page-navigation {
+  position: fixed;
+  z-index: 30;
+  right: 0;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 0;
+  width: min(600px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 9px 12px;
+  border: 1px solid rgba(255,255,255,.82);
+  border-radius: 999px;
+  background: rgba(255, 250, 253, .78);
+  box-shadow: 0 8px 28px rgba(130,91,123,.12);
+  backdrop-filter: blur(12px);
+}
+@media (max-width: 420px) {
+  .page-navigation {
+    width: calc(100% - 32px);
+    bottom: max(10px, env(safe-area-inset-bottom));
+    padding: 7px 8px;
+  }
+}
