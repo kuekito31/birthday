@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#9bdcf5">
+  <meta name="description" content="Canciones que me recuerdan a ti, Meri.">
+  <title>Pantalla 4 · Canciones que me recuerdan a ti</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pantalla-4.css">
+  <script src="../js/pantalla-4.js" defer></script>
+</head>
+<body>
+  <main class="birthday-page music-page" id="music-page" data-scene="day">
+    <div class="music-sky-art" aria-hidden="true">
+      <div class="music-sun"></div>
+      <div class="music-cloud music-cloud--one"></div>
+      <div class="music-cloud music-cloud--two"></div>
+      <div class="music-cloud music-cloud--three"></div>
+      <div class="music-hill music-hill--back"></div>
+      <div class="music-hill"></div>
+      <div class="music-stars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+
+    <section class="music-shell">
+      <header class="music-heading">
+        <p class="music-kicker" id="music-kicker">UNA BANDA SONORA PARA TI</p>
+        <h1 class="music-title" id="music-title">Canciones que me<br>recuerdan a ti</h1>
+        <p class="music-subtitle" id="music-subtitle">Hay melodías que, sin avisar, terminan teniendo tu nombre. ♡</p>
+      </header>
+
+      <nav class="music-periods" aria-label="Momentos del día">
+        <button class="music-period" type="button" data-scene-button="dawn" aria-pressed="false">🌅 Amanecer</button>
+        <button class="music-period" type="button" data-scene-button="day" aria-pressed="true">☀️ Día</button>
+        <button class="music-period" type="button" data-scene-button="sunset" aria-pressed="false">🌇 Atardecer</button>
+        <button class="music-period" type="button" data-scene-button="night" aria-pressed="false">🌙 Noche</button>
+      </nav>
+
+      <div class="music-stage">
+        <div class="music-cloud-list" id="music-cloud-list">
+          <!-- Para personalizar una canción: cambia título, artista, portada y archivo MP3. Duplica un article para añadir más. -->
+          <article class="song-cloud" data-scene-card="dawn">
+            <div class="song-cover"><span class="song-cover-placeholder">♫</span></div>
+            <h2 class="song-name">Una canción para despertar</h2><p class="song-artist">Artista aquí</p>
+            <audio preload="none" src="../assets/audio/amanecer-01.mp3"></audio>
+            <button class="song-play" type="button" aria-label="Reproducir canción"></button>
+          </article>
+          <article class="song-cloud" data-scene-card="dawn">
+            <div class="song-cover"><span class="song-cover-placeholder">✧</span></div>
+            <h2 class="song-name">Un comienzo bonito</h2><p class="song-artist">Artista aquí</p>
+            <audio preload="none" src="../assets/audio/amanecer-02.mp3"></audio>
+            <button class="song-play" type="button" aria-label="Reproducir canción"></button>
+          </article>
+          <article class="song-cloud" data-scene-card="day">
+            <div class="song-cover"><span class="song-cover-placeholder">☼</span></div>
+            <h2 class="song-name">Una melodía luminosa</h2><p class="song-artist">Artista aquí</p>
+            <audio preload="none" src="../assets/audio/dia-01.mp3"></audio>
+            <button class="song-play" type="button" aria-label="Reproducir canción"></button>
+          </article>
+          <article class="song-cloud" data-scene-card="day">
+            <div class="song-cover"><span class="song-cover-placeholder">♫</span></div>
+            <h2 class="song-name">De esas que alegran el día</h2><p class="song-artist">Artista aquí</p>
+            <audio preload="none" src="../assets/audio/dia-02.mp3"></audio>
+            <button class="song-play" type="button" aria-label="Reproducir canción"></button>
+          </article>
+          <article class="song-cloud" data-scene-card="sunset">
+            <div class="song-cover"><span class="song-cover-placeholder">☾</span></div>
+            <h2 class="song-name">Una tarde que se queda</h2><p class="song-artist">Artista aquí</p>
+            <audio preload="none" src="../assets/audio/atardecer-01.mp3"></audio>
+            <button class="song-play" type="button" aria-label="Reproducir canción"></button>
+          </article>
+          <article class="song-cloud" data-scene-card="sunset">
+            <div class="song-cover"><span class="song-cover-placeholder">✧</span></div>
+            <h2 class="song-name">Un poquito de nostalgia</h2><p class="song-artist">Artista aquí</p>
+            <audio preload="none" src="../assets/audio/atardecer-02.mp3"></audio>
+            <button class="song-play" type="button" aria-label="Reproducir canción"></button>
+          </article>
+        </div>
+
+        <section class="music-final" id="music-final" aria-live="polite">
+          <p class="karaoke-label">UNA CANCIÓN, UNOS CUANTOS PENSAMIENTOS Y TÚ ♡</p>
+          <p class="karaoke-line" id="karaoke-line">Hay canciones que se sienten como un recuerdo bonito...</p>
+          <div class="karaoke-progress"><span id="karaoke-progress"></span></div>
+          <span class="karaoke-signature">Qué bonito que existas, Meri.</span>
+        </section>
+      </div>
+
+      <p class="music-status" id="music-status" aria-live="polite">Elige un momento del día y descubre sus canciones.</p>
+      <audio id="final-night-audio" preload="auto" loop src="../assets/audio/noche-final.mp3"></audio>
+
+      <nav class="page-navigation music-nav" aria-label="Navegación entre pantallas">
+        <a class="nav-soft-button" href="pantalla-3.html"><span aria-hidden="true">←</span> Atrás</a>
+        <span class="page-indicator">04 <i></i> 04</span>
+        <span class="nav-soft-button nav-soft-button--next nav-end-label" aria-current="page">Final</span>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
