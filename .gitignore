@@ -1,32 +1,6 @@
-# Images
-*.png
-*.jpg
-*.jpeg
-*.gif
-*.webp
-*.bmp
-*.ico
-*.tif
-*.tiff
-*.svg
-
-# Videos
-*.mp4
-*.webm
-*.mov
-*.avi
-*.mkv
-*.wmv
-*.flv
-*.m4v
-
-# Audio
-*.mp3
-*.wav
-*.ogg
-*.m4a
-*.aac
-*.flac
+# Dependencies and generated build output
+node_modules/
+dist/
 
 # Operating system files
 .DS_Store
@@ -37,13 +11,33 @@ desktop.ini
 .vscode/
 .idea/
 
-# Dependencies and build output
-node_modules/
-dist/
+# Media files are ignored by default outside the gift assets
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.ico
+*.tif
+*.tiff
+*.svg
+*.mp4
+*.webm
+*.mov
+*.avi
+*.mkv
+*.wmv
+*.flv
+*.m4v
+*.mp3
+*.wav
+*.ogg
+*.m4a
+*.aac
+*.flac
 
-# Permitir las fotografías del regalo
-!assets/photos/*.png
-!assets/photos/*.jpg
-!assets/photos/*.jpeg
-!assets/photos/*.gif
-!assets/photos/*.webp
+# Allow the actual gift media to be committed
+!assets/photos/**
+!assets/videos/**
+!assets/audio/**
