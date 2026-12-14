@@ -1,7 +1,0 @@
-export async function loadLabColorPlugin(engine) {
-    engine.checkVersion("4.6.0");
-    await engine.pluginManager.register(async (e) => {
-        const { LabColorManager } = await import("./LabColorManager.js");
-        e.pluginManager.addColorManager("lab", new LabColorManager());
-    });
-}

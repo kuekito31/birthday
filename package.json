@@ -1,6 +1,0 @@
-{
-  "dependencies": {
-    "@tsparticles/all": "^4.6.0",
-    "@tsparticles/engine": "^4.6.0"
-  }
-}
