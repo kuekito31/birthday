@@ -577,3 +577,42 @@ h1 span {
   .nav-soft-button { padding: 7px 9px; font-size: .75rem; }
   .page-indicator { font-size: .65rem; }
 }
+
+
+/* Corrección: los paneles se integran al flujo y no se superponen */
+.memory-card__panel {
+  position: static;
+  z-index: auto;
+  top: auto;
+  left: auto;
+  width: auto;
+  max-height: none;
+  overflow: visible;
+  margin: 0 14px 18px;
+  padding: 0 4px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  animation: panel-arrive 220ms ease both;
+}
+.message-panel {
+  width: auto;
+  margin: 0;
+  padding: 0 20px 22px;
+}
+.memory-card.is-open {
+  overflow: hidden;
+}
+.memory-cards {
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .memory-card__panel {
+    margin: 0 10px 14px;
+    padding: 0 2px 2px;
+  }
+  .message-panel { margin: 0; padding: 0 14px 18px; }
+  .memory-photo { width: min(100%, 210px); }
+}
