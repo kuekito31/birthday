@@ -1396,3 +1396,78 @@ h1 span {
   .sky-speck--glow, .sky-speck--sparkle { animation: none; }
   .shooting-comet { display: none; }
 }
+
+
+/* Acabados delicados y animaciones de entrada para Pantalla 1. */
+.memory-page::before,
+.memory-page::after {
+  position: absolute;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  content: "";
+  border-radius: 50%;
+  pointer-events: none;
+  background: #fff;
+  box-shadow: 0 0 9px 3px rgba(255,255,255,.82), 0 0 22px 5px rgba(224,151,190,.3);
+  animation: memory-glint 4.8s ease-in-out infinite;
+}
+.memory-page::before { top: 22%; left: 9%; }
+.memory-page::after { right: 10%; bottom: 21%; width: 6px; height: 6px; animation-delay: 2.1s; }
+.memory-card {
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
+  transition: transform 280ms cubic-bezier(.2,.75,.25,1), box-shadow 280ms ease, background 280ms ease;
+}
+.memory-card--meri:hover,
+.memory-card--meri.is-open { transform: rotate(-1deg) translateY(-3px); }
+.memory-card--kito:hover,
+.memory-card--kito.is-open { transform: rotate(1deg) translateY(-3px); }
+.memory-card--message:hover,
+.memory-card--message.is-open { transform: rotate(0) translateY(-3px); }
+.memory-card:hover {
+  box-shadow: 0 24px 52px rgba(130,91,123,.2), inset 0 1px 0 #fff;
+  background: rgba(255,255,255,.82);
+}
+.memory-card__toggle { position: relative; }
+.memory-card__toggle::after {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(215,145,180,.34), transparent);
+  transform: scaleX(.45);
+  transform-origin: center;
+  opacity: .55;
+  transition: transform 280ms ease, opacity 280ms ease;
+}
+.memory-card:hover .memory-card__toggle::after,
+.memory-card.is-open .memory-card__toggle::after { transform: scaleX(1); opacity: 1; }
+.memory-card__number { transition: transform 260ms ease, box-shadow 260ms ease; }
+.memory-card:hover .memory-card__number { transform: rotate(-8deg) scale(1.08); box-shadow: 0 7px 18px rgba(190,115,160,.3); }
+.memory-photo { box-shadow: 0 13px 30px rgba(110,91,112,.18); }
+.memory-photo img { transition: transform 550ms cubic-bezier(.2,.75,.25,1); }
+.memory-photo:hover img { transform: scale(1.045); }
+.floral-frame { border-color: rgba(119,174,143,.42); box-shadow: inset 0 0 0 4px rgba(255,255,255,.36), 0 0 30px rgba(255,255,255,.12); }
+.floral-corner { filter: drop-shadow(0 3px 7px rgba(216,133,173,.2)); }
+.memory-leaf { filter: drop-shadow(0 5px 12px rgba(106,171,139,.16)); animation: leaf-drift 7s ease-in-out infinite alternate; }
+.memory-leaf--two { animation-delay: -3.5s; }
+@keyframes memory-glint {
+  0%, 100% { opacity: .28; transform: scale(.72); }
+  50% { opacity: .9; transform: scale(1.22); }
+}
+@keyframes leaf-drift {
+  from { translate: 0 0; rotate: -3deg; }
+  to { translate: 0 -8px; rotate: 4deg; }
+}
+@media (max-width: 760px) {
+  .memory-page::before { top: 13%; left: 5%; }
+  .memory-page::after { right: 6%; bottom: 14%; }
+  .memory-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .memory-page::before, .memory-page::after, .memory-leaf { animation: none; }
+  .memory-card, .memory-card__number, .memory-photo img { transition: none; }
+}
