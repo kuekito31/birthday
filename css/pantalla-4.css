@@ -164,7 +164,7 @@
   position:absolute; z-index:1; inset:-18% 0 0; overflow:hidden;
   opacity:0; pointer-events:none; transition:opacity 1.1s ease;
   background-image:
-    repeating-linear-gradient( નીચે 105deg, transparent 0 17px, rgba(213,226,255,.28) 18px, transparent 19px 42px),
+    repeating-linear-gradient(105deg, transparent 0 17px, rgba(213,226,255,.28) 18px, transparent 19px 42px),
     repeating-linear-gradient(105deg, transparent 0 39px, rgba(213,226,255,.18) 40px, transparent 41px 78px);
   background-size:100% 100%,100% 100%;
   animation:night-rain-fall .72s linear infinite;
