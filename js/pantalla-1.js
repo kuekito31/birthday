@@ -1,6 +1,5 @@
 // Interacciones y pequeños movimientos de la Pantalla 1.
 const cards = [...document.querySelectorAll(".memory-card")];
-const page = document.querySelector(".memory-page");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canAnimate = !reduceMotion && typeof window.gsap !== "undefined";
 let activeCard = null;
@@ -8,7 +7,15 @@ let activeCard = null;
 const backdrop = document.createElement("div");
 backdrop.className = "memory-backdrop";
 backdrop.setAttribute("aria-hidden", "true");
-page.append(backdrop);
+document.body.append(backdrop);
+
+// Los paneles se trasladan al body para que position: fixed no quede atrapado
+// por las transformaciones, el overflow o los filtros de las tarjetas.
+cards.forEach((card) => {
+  const panel = card.querySelector(".memory-card__panel");
+  card.memoryPanel = panel;
+  document.body.append(panel);
+});
 
 if (canAnimate) {
   const intro = window.gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -26,7 +33,7 @@ function closeActiveCard(restoreFocus = true) {
   if (!activeCard) return;
   const card = activeCard;
   const toggle = card.querySelector(".memory-card__toggle");
-  const panel = card.querySelector(".memory-card__panel");
+  const panel = card.memoryPanel;
   activeCard = null;
   toggle.setAttribute("aria-expanded", "false");
   card.classList.remove("is-open");
@@ -50,7 +57,7 @@ function closeActiveCard(restoreFocus = true) {
 
 function openCard(card) {
   const toggle = card.querySelector(".memory-card__toggle");
-  const panel = card.querySelector(".memory-card__panel");
+  const panel = card.memoryPanel;
   activeCard = card;
   toggle.setAttribute("aria-expanded", "true");
   card.classList.add("is-open");
@@ -67,8 +74,9 @@ function openCard(card) {
 
 cards.forEach((card) => {
   const toggle = card.querySelector(".memory-card__toggle");
-  const image = card.querySelector(".memory-photo img");
-  const photo = card.querySelector(".memory-photo");
+  const panel = card.memoryPanel;
+  const image = panel.querySelector(".memory-photo img");
+  const photo = panel.querySelector(".memory-photo");
 
   toggle.addEventListener("click", () => {
     if (activeCard === card) {
