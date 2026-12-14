@@ -145,3 +145,15 @@
   .music-cloud,.music-stars span,.music-hill,.music-sun { animation:none;transition:none; }
   .karaoke-line.is-changing { animation:none; }
 }
+
+.music-page.is-final-night::after {
+  position:absolute; z-index:1; inset:0; content:""; pointer-events:none;
+  background:rgba(13,17,39,.38); backdrop-filter:saturate(.72);
+}
+.music-page.is-final-night .music-sky-art { opacity:.48; filter:saturate(.68); }
+.night-audio-toggle {
+  display:inline-flex; align-items:center; justify-content:center; margin:0 auto 16px; padding:8px 15px;
+  color:#f8eafa; font:inherit; font-size:.78rem; border:1px solid rgba(255,255,255,.28); border-radius:99px;
+  background:rgba(255,255,255,.1); cursor:pointer; transition:background .2s ease,transform .2s ease;
+}
+.night-audio-toggle:hover { background:rgba(255,255,255,.2); transform:translateY(-1px); }
