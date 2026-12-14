@@ -19,6 +19,60 @@ const sceneCopy = {
   night: ["Quédate un ratito aquí", "Esta última parte es solamente para ti.", "CUANDO TODO SE QUEDA EN SILENCIO"]
 };
 
+// GSAP y tsParticles son locales; si no están disponibles, las animaciones CSS siguen funcionando.
+const motion = window.gsap || null;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let rainParticles = null;
+
+async function setupRainParticles() {
+  if (!window.tsParticles || typeof window.tsParticles.load !== "function") return;
+  try {
+    rainParticles = await window.tsParticles.load({
+      id: "music-rain-particles",
+      options: {
+        fullScreen: { enable: false },
+        background: { color: { value: "transparent" } },
+        detectRetina: true,
+        fpsLimit: 30,
+        particles: {
+          number: { value: 64, density: { enable: true, area: 950 } },
+          color: { value: "#dce8ff" },
+          shape: { type: "line" },
+          opacity: { value: { min: 0.16, max: 0.42 } },
+          size: { value: { min: 7, max: 17 } },
+          move: {
+            enable: true, direction: "bottom-left", straight: true,
+            speed: { min: 16, max: 24 }, outModes: { default: "out" }
+          },
+          rotate: { value: 12, direction: "counter-clockwise" }
+        },
+        interactivity: { events: { onHover: { enable: false }, onClick: { enable: false } } }
+      }
+    });
+    page.classList.add("has-particle-rain");
+    if (activeScene === "night") rainParticles.play();
+    else rainParticles.pause();
+  } catch (error) {
+    console.warn("No se pudo iniciar tsParticles; se conservará la lluvia CSS.", error);
+  }
+}
+
+function animateSceneContent() {
+  if (!motion || reducedMotion) return;
+  motion.fromTo([title, subtitle, kicker],
+    { opacity: 0, y: 12 },
+    { opacity: 1, y: 0, duration: 0.55, stagger: 0.07, ease: "power2.out", clearProps: "all" }
+  );
+  const visibleCards = cards.filter(card => !card.hidden);
+  if (visibleCards.length) {
+    motion.fromTo(visibleCards,
+      { opacity: 0, y: 22, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.65, stagger: 0.12, ease: "back.out(1.25)", clearProps: "opacity,transform" },
+      "-=0.2"
+    );
+  }
+}
+
 // Mensajes originales, no letras de canciones. Cambia el texto y la duración de cada uno.
 const nightMessages = [
   { text: "Hay personas que llegan y, sin hacer ruido, vuelven más bonito el mundo.", duration: 6500 },
@@ -74,9 +128,13 @@ function enterNight() {
 
   stopSongCards();
   page.classList.add("is-final-night");
+  if (rainParticles) rainParticles.play();
   finalBlock.hidden = false;
   karaokeIndex = 0;
   showNightMessage();
+  if (motion && !reducedMotion) {
+    motion.fromTo(finalBlock, { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 1, ease: "power3.out" });
+  }
   nightAudioToggle.textContent = "Ⅱ Pausar canción";
   status.textContent = "Un último momento para ti… ♡";
 
@@ -122,10 +180,12 @@ function changeScene(scene) {
   }
 
   stopKaraoke();
+  if (rainParticles) rainParticles.pause();
   page.classList.remove("is-final-night");
   finalBlock.hidden = true;
   cards.forEach(card => { card.hidden = card.dataset.sceneCard !== scene; });
   status.textContent = "Elige una nubecita para escuchar su canción. ♡";
+  animateSceneContent();
 }
 
 sceneButtons.forEach(button => button.addEventListener("click", () => changeScene(button.dataset.sceneButton)));
@@ -160,3 +220,11 @@ document.addEventListener("visibilitychange", () => {
 
 // Al abrir la página se muestra el día; la música nocturna empieza únicamente al pulsar Noche.
 cards.forEach(card => { card.hidden = card.dataset.sceneCard !== "day"; });
+
+// Entrada inicial y partículas: la lluvia se activa solo durante la escena nocturna.
+if (motion && !reducedMotion) {
+  motion.from(".music-heading", { opacity: 0, y: 18, duration: 0.9, ease: "power2.out" });
+  motion.from(".music-period", { opacity: 0, y: 10, stagger: 0.09, duration: 0.55, ease: "power2.out" }, "-=0.45");
+  motion.from(".song-cloud[data-scene-card=\"day\"]", { opacity: 0, y: 22, scale: 0.94, stagger: 0.14, duration: 0.7, ease: "back.out(1.2)" }, "-=0.2");
+}
+setupRainParticles();
