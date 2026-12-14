@@ -33,7 +33,6 @@ let activeScene = "day";
 let activeSong = null;
 let karaokeTimer = null;
 let karaokeIndex = 0;
-let karaokeCycleTimer = null;
 
 function stopSongCards() {
   cards.forEach(card => {
@@ -47,9 +46,7 @@ function stopSongCards() {
 
 function stopKaraoke() {
   window.clearTimeout(karaokeTimer);
-  window.clearTimeout(karaokeCycleTimer);
   karaokeTimer = null;
-  karaokeCycleTimer = null;
   finalAudio.pause();
   finalAudio.currentTime = 0;
 }
@@ -70,21 +67,26 @@ function showNightMessage() {
   }, item.duration);
 }
 
-async function enterNight() {
+function enterNight() {
+  // Se solicita la reproducción en el mismo instante del clic en «Noche»,
+  // antes de cualquier otra operación que pueda perder el permiso de autoplay.
+  const playback = finalAudio.play();
+
   stopSongCards();
   page.classList.add("is-final-night");
   finalBlock.hidden = false;
   karaokeIndex = 0;
   showNightMessage();
+  nightAudioToggle.textContent = "Ⅱ Pausar canción";
   status.textContent = "Un último momento para ti… ♡";
-  try {
-    await finalAudio.play();
+
+  playback.then(() => {
     nightAudioToggle.textContent = "Ⅱ Pausar canción";
-    status.textContent = "Reproduciendo una canción para acompañar este pequeño mensaje. ♡";
-  } catch (error) {
+    status.textContent = "La lluvia acompaña esta canción y estos pequeños mensajes. ♡";
+  }).catch(() => {
     nightAudioToggle.textContent = "▶ Reproducir canción";
     status.textContent = "Añade tu canción en assets/audio/noche-final.mp3 y pulsa reproducir aquí.";
-  }
+  });
 }
 
 nightAudioToggle.addEventListener("click", async () => {
@@ -92,14 +94,14 @@ nightAudioToggle.addEventListener("click", async () => {
     try {
       await finalAudio.play();
       nightAudioToggle.textContent = "Ⅱ Pausar canción";
-      status.textContent = "La canción sigue acompañando tus mensajes. ♡";
+      status.textContent = "La lluvia sigue acompañando tus mensajes. ♡";
     } catch (error) {
       status.textContent = "No se encontró el audio. Revisa assets/audio/noche-final.mp3.";
     }
   } else {
     finalAudio.pause();
     nightAudioToggle.textContent = "▶ Continuar canción";
-    status.textContent = "La canción está en pausa."; 
+    status.textContent = "La canción está en pausa.";
   }
 });
 
