@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base target="birthday-content">
+  <script>if (window.top === window) document.querySelector('base').target = "_self";</script>
   <meta name="theme-color" content="#fff0f6">
   <meta name="description" content="Una pequeña colección de recuerdos y cariño para Meri.">
   <title>Pantalla 1 · Unas personitas especiales</title>
@@ -114,7 +116,7 @@
       </div>
 
       <nav class="page-navigation" aria-label="Navegación entre pantallas">
-        <a class="nav-soft-button" href="../index.html"><span aria-hidden="true">←</span> Atrás</a>
+        <a class="nav-soft-button" href="portada.html"><span aria-hidden="true">←</span> Atrás</a>
         <span class="page-indicator">01 <i></i> 02</span>
         <a class="nav-soft-button nav-soft-button--next" href="pantalla-2.html">Siguiente <span aria-hidden="true">→</span></a>
       </nav>
