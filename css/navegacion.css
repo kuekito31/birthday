@@ -1,0 +1,17 @@
+/* NAVEGACIÓN COMPARTIDA · barra inferior y controles de página.
+   Personaliza estos valores para cambiar el menú en todas las pantallas. */
+:root {
+  --navigation-background: rgba(255, 250, 253, .82);
+  --navigation-border: rgba(255, 255, 255, .88);
+  --navigation-text: #8b6682;
+  --navigation-next: #548c70;
+  --navigation-shadow: 0 8px 28px rgba(130, 91, 123, .12);
+}
+.page-navigation {
+  background: var(--navigation-background);
+  border-color: var(--navigation-border);
+  box-shadow: var(--navigation-shadow);
+}
+.nav-soft-button { color: var(--navigation-text); }
+.nav-soft-button--next { color: var(--navigation-next); }
+.page-indicator { color: var(--navigation-text); }
