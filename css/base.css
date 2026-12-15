@@ -28,8 +28,26 @@ body { min-height: 100vh; }
   place-items: center;
   overflow: hidden;
   padding: 28px 20px;
-  background:
-    radial-gradient(ellipse at 18% 18%, rgba(255, 255, 255, .95), transparent 34%),
-    radial-gradient(ellipse at 85% 78%, rgba(255, 211, 230, .8), transparent 38%),
-    linear-gradient(135deg, #fff5f9 0%, #ffe4ef 48%, #f4eaff 100%);
+  background: linear-gradient(
+    125deg,
+    #fff5f9 0%,
+    #ffe4ef 18%,
+    #f4eaff 38%,
+    #e4f5f0 58%,
+    #fff0df 78%,
+    #fff5f9 100%
+  );
+  background-size: 350% 350%;
+  animation: birthday-gradient-flow 32s ease-in-out infinite;
+}
+
+@keyframes birthday-gradient-flow {
+  0% { background-position: 0% 45%; }
+  50% { background-position: 100% 55%; }
+  100% { background-position: 0% 45%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-page { animation: none; }
+  .birthday-page { background-position: 50% 50%; }
 }
