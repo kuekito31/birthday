@@ -1,0 +1,35 @@
+/* Base global: tipografía, reset y contenedor común. */
+:root {
+  color-scheme: light;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #713d5b;
+  background: #fff3f8;
+  --pink: #ee8db7;
+  --rose: #d9659a;
+  --plum: #9b5b91;
+  --lilac: #b8a1ed;
+  --peach: #ffbd9d;
+  --yellow: #ffdc86;
+  --mint: #a8dfce;
+  --sky: #9ed9ed;
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-width: 320px; min-height: 100%; margin: 0; }
+
+body { min-height: 100vh; }
+
+.birthday-page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  padding: 28px 20px;
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(255, 255, 255, .95), transparent 34%),
+    radial-gradient(ellipse at 85% 78%, rgba(255, 211, 230, .8), transparent 38%),
+    linear-gradient(135deg, #fff5f9 0%, #ffe4ef 48%, #f4eaff 100%);
+}
