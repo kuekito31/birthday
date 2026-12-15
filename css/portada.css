@@ -1,0 +1,94 @@
+/* PORTADA: tarjeta, textos y botón principal. */
+.birthday-card {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 760px);
+  padding: clamp(34px, 7vw, 76px) clamp(24px, 7vw, 68px);
+  text-align: center;
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 34px;
+  box-shadow: 0 24px 80px rgba(155, 91, 145, .16), inset 0 1px 0 white;
+  backdrop-filter: blur(12px);
+  animation: none;
+}
+
+.eyebrow {
+  margin: 0 0 22px;
+  color: #b65d8b;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .24em;
+}
+
+h1 {
+  margin: 0 auto;
+  color: #a94e83;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.8rem, 8.5vw, 6.2rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  transform: rotate(-3deg);
+  text-shadow: 0 2px 0 #fff, 0 5px 18px rgba(218, 101, 154, .28), 0 0 34px rgba(238, 141, 183, .48);
+}
+
+h1 span {
+  display: inline-block;
+  color: #d65f98;
+  text-shadow: 0 2px 0 #fff, 0 5px 20px rgba(214, 95, 152, .36), 0 0 42px rgba(255, 164, 202, .7);
+}
+
+.subtitle {
+  max-width: 48ch;
+  margin: 30px auto 32px;
+  color: #86657c;
+  font-size: clamp(1rem, 2.4vw, 1.16rem);
+  line-height: 1.75;
+}
+
+.continue-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 176px;
+  padding: 15px 27px;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  text-decoration: none;
+  background: linear-gradient(110deg, #e779a8, #b77bd1);
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(190, 102, 160, .28), inset 0 1px 0 rgba(255,255,255,.45);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.continue-button:hover {
+  transform: translateY(-3px);
+  filter: saturate(1.12);
+  box-shadow: 0 15px 32px rgba(190, 102, 160, .36), inset 0 1px 0 rgba(255,255,255,.45);
+}
+
+.continue-button:focus-visible { outline: 3px solid #87528c; outline-offset: 5px; }
+
+.continue-button span { font-size: 1.25rem; transition: transform 180ms ease; }
+
+.continue-button:hover span { transform: translateX(4px); }
+
+.little-note {
+  margin: 26px 0 0;
+  color: #b17b9c;
+  font-size: .82rem;
+  letter-spacing: .04em;
+}
+
+@keyframes card-arrive { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 520px) {
+  .birthday-card { border-radius: 26px; }
+  .eyebrow { letter-spacing: .16em; }
+  .sparkle--one { left: 6%; top: 10%; }
+  .sparkle--two { right: 6%; top: 13%; }
+}
