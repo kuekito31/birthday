@@ -12,6 +12,6 @@
   border-color: var(--navigation-border);
   box-shadow: var(--navigation-shadow);
 }
-.nav-soft-button { color: var(--navigation-text); }
-.nav-soft-button--next { color: var(--navigation-next); }
-.page-indicator { color: var(--navigation-text); }
+.page-navigation .nav-soft-button { color: var(--navigation-text); }
+.page-navigation .nav-soft-button--next { color: var(--navigation-next); }
+.page-navigation .page-indicator { color: var(--navigation-text); }
