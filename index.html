@@ -6,33 +6,21 @@
   <meta name="theme-color" content="#fff0f6">
   <meta name="description" content="Una pequeña sorpresa de cumpleaños para Meri.">
   <title>¡Feliz cumpleaños, Meri!</title>
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/portada.css">
-  <link rel="stylesheet" href="css/efectos.css">
-  <script src="libs/gsap/gsap.min.js" defer></script>
-  <script src="libs/tsparticles/tsparticles.bundle.min.js" defer></script>
-  <script src="js/script.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #fff3f8; }
+    #birthday-content { display: block; width: 100%; height: 100%; border: 0; }
+  </style>
+  <script src="js/persistent-player.js" defer></script>
 </head>
 <body>
-  <main class="birthday-page">
-    <div class="birthday-particles" id="birthday-particles" aria-hidden="true"></div>
-    <div class="balloon-field" id="balloon-field" aria-hidden="true"></div>
-    <div class="glow glow--one" aria-hidden="true"></div>
-    <div class="glow glow--two" aria-hidden="true"></div>
-
-    <section class="birthday-card" aria-labelledby="birthday-title">
-      <p class="eyebrow">HOY ES UN DÍA ESPECIAL</p>
-      <h1 id="birthday-title">¡Feliz cumpleaños <span>Meri</span>!</h1>
-      <p class="subtitle">Que tu día esté lleno de alegría, colores bonitos y momentos para recordar. ✨</p>
-      <a class="continue-button" href="html/pantalla-1.html">
-        Continuar <span aria-hidden="true">→</span>
-      </a>
-      <p class="little-note">Una pequeña sorpresa hecha con cariño ♡</p>
-    </section>
-
-    <span class="sparkle sparkle--one" aria-hidden="true">✦</span>
-    <span class="sparkle sparkle--two" aria-hidden="true">✧</span>
-    <span class="sparkle sparkle--three" aria-hidden="true">✦</span>
-  </main>
+  <iframe
+    id="birthday-content"
+    name="birthday-content"
+    src="html/portada.html"
+    title="Regalo de cumpleaños para Meri"
+    allow="autoplay"
+  ></iframe>
+  <audio id="birthday-background-audio" src="assets/audio/fondo.mp3" preload="auto" loop></audio>
 </body>
 </html>
