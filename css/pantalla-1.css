@@ -807,3 +807,55 @@ body > .memory-card__panel { display: none !important; }
   .vine-leaves path, .vine-blossoms circle { opacity: 1; animation: none; }
 }
 
+
+
+/* Corazones flotantes: pequeñas motitas de cariño con estelas luminosas. */
+.heart-drift-layer {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+}
+.heart-drift {
+  position: absolute;
+  bottom: -12vh;
+  left: var(--heart-x);
+  color: var(--heart-color);
+  font-family: Georgia, serif;
+  font-size: var(--heart-size);
+  line-height: 1;
+  opacity: 0;
+  text-shadow: 0 2px 8px rgba(255,255,255,.9), 0 0 16px currentColor;
+  filter: drop-shadow(0 3px 5px rgba(171,112,153,.12));
+  animation: heart-rise var(--heart-duration) linear var(--heart-delay) infinite;
+  will-change: transform, opacity;
+}
+.heart-drift::before,
+.heart-drift::after {
+  position: absolute;
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 9px 2px currentColor;
+  opacity: .5;
+}
+.heart-drift::before { left: 20%; top: 125%; transform: scale(.7); }
+.heart-drift::after { left: 75%; top: 155%; transform: scale(.45); opacity: .32; }
+@keyframes heart-rise {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-14deg) scale(.72); }
+  10% { opacity: var(--heart-opacity); }
+  38% { transform: translate3d(var(--heart-sway), -38vh, 0) rotate(9deg) scale(1); }
+  72% { transform: translate3d(calc(var(--heart-sway) * -.55), -78vh, 0) rotate(-8deg) scale(.92); }
+  91% { opacity: var(--heart-opacity); }
+  100% { opacity: 0; transform: translate3d(var(--heart-sway), -118vh, 0) rotate(13deg) scale(.7); }
+}
+@media (max-width: 760px) {
+  .heart-drift { text-shadow: 0 2px 7px rgba(255,255,255,.95), 0 0 12px currentColor; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heart-drift-layer { display: none; }
+}
