@@ -19,16 +19,16 @@
 .memory-heading { text-align: center; margin: 0 auto 34px; }
 .memory-heading .eyebrow { margin-bottom: 15px; }
 .memory-title {
-  max-width: 900px;
-  font-size: clamp(2.5rem, 7vw, 5.2rem);
+  max-width: 1000px;
+  font-size: clamp(2.5rem, 5vw, 2.2rem);
 }
 .memory-title span {
-  color: #69a98d;
+  color: #e83bc2;
   text-shadow: 0 2px 0 #fff, 0 5px 20px rgba(105,169,141,.3), 0 0 38px rgba(168,223,206,.7);
 }
 .memory-intro {
   max-width: 54ch;
-  margin: 22px auto 0;
+  margin: 20px auto 0;
   color: #82677a;
   line-height: 1.7;
 }
@@ -102,7 +102,7 @@
   justify-content: space-between;
   align-items: center;
   color: #987b91;
-  font-size: .82rem;
+  font-size: 1.02rem;
 }
 .memory-card__hint span { color: #76ad91; font-size: 1.25rem; transition: transform 200ms ease; }
 .memory-card.is-open .memory-card__hint span { transform: rotate(45deg); }
