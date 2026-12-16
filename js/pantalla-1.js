@@ -2,7 +2,30 @@
 const cards = [...document.querySelectorAll(".memory-card")];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canAnimate = !reduceMotion && typeof window.gsap !== "undefined";
+
 let activeCard = null;
+
+// Pequeños corazones que flotan por detrás del contenido, sin interceptar clics.
+const heartLayer = document.getElementById("heart-drift-layer");
+if (heartLayer && !reduceMotion) {
+  const heartColors = ["#f28bb7", "#eaa0cb", "#b99be8", "#8fcbb2", "#f2b6a0", "#e7a9dc", "#f0c978"];
+  const heartShapes = ["♥", "♡", "♥", "ღ", "♡"];
+  const heartCount = window.matchMedia("(max-width: 760px)").matches ? 13 : 21;
+
+  for (let index = 0; index < heartCount; index += 1) {
+    const heart = document.createElement("span");
+    heart.className = "heart-drift";
+    heart.textContent = heartShapes[Math.floor(Math.random() * heartShapes.length)];
+    heart.style.setProperty("--heart-x", `${Math.random() * 96 + 2}%`);
+    heart.style.setProperty("--heart-size", `${Math.random() * 19 + 12}px`);
+    heart.style.setProperty("--heart-color", heartColors[Math.floor(Math.random() * heartColors.length)]);
+    heart.style.setProperty("--heart-duration", `${Math.random() * 9 + 12}s`);
+    heart.style.setProperty("--heart-delay", `${-Math.random() * 20}s`);
+    heart.style.setProperty("--heart-sway", `${Math.random() * 100 - 50}px`);
+    heart.style.setProperty("--heart-opacity", `${Math.random() * .28 + .22}`);
+    heartLayer.appendChild(heart);
+  }
+}
 
 if (canAnimate) {
   const intro = window.gsap.timeline({ defaults: { ease: "power3.out" } });
