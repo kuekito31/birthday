@@ -17,12 +17,13 @@ if (heartLayer && !reduceMotion) {
     heart.className = "heart-drift";
     heart.textContent = heartShapes[Math.floor(Math.random() * heartShapes.length)];
     heart.style.setProperty("--heart-x", `${Math.random() * 96 + 2}%`);
-    heart.style.setProperty("--heart-size", `${Math.random() * 19 + 12}px`);
+    const isMobile = window.matchMedia("(max-width: 760px)").matches;
+    heart.style.setProperty("--heart-size", `${Math.random() * (isMobile ? 16 : 20) + (isMobile ? 18 : 20)}px`);
     heart.style.setProperty("--heart-color", heartColors[Math.floor(Math.random() * heartColors.length)]);
     heart.style.setProperty("--heart-duration", `${Math.random() * 9 + 12}s`);
     heart.style.setProperty("--heart-delay", `${-Math.random() * 20}s`);
     heart.style.setProperty("--heart-sway", `${Math.random() * 100 - 50}px`);
-    heart.style.setProperty("--heart-opacity", `${Math.random() * .28 + .22}`);
+    heart.style.setProperty("--heart-opacity", `${Math.random() * .2 + .34}`);
     heartLayer.appendChild(heart);
   }
 }
