@@ -24,7 +24,7 @@
 h1 {
   margin: 0 auto;
   color: #a94e83;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
   font-size: clamp(2.8rem, 8.5vw, 6.2rem);
   font-weight: 700;
   line-height: 1.08;
