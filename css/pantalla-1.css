@@ -88,7 +88,7 @@
 .memory-card__name {
   display: block;
   color: #a4517e;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 700;
   letter-spacing: -.04em;
@@ -161,7 +161,7 @@
 }
 .message-panel p { margin: 10px 0 15px; }
 .message-heart { display: block; color: #d77da5; font-size: 2.4rem; animation: heart-beat 1.8s ease-in-out infinite; }
-.message-signature { display: block; margin-top: 18px; color: #69a98d; font-family: Georgia, serif; font-style: italic; }
+.message-signature { display: block; margin-top: 18px; color: #69a98d; font-family: "Fredoka", "Trebuchet MS", sans-serif; font-style: italic; }
 .page-navigation {
   display: flex;
   align-items: center;
@@ -231,7 +231,7 @@
   position: absolute;
   display: block;
   color: #d985ad;
-  font-family: Georgia, serif;
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
   font-size: clamp(1.65rem, 3.6vw, 2.8rem);
   line-height: 1;
   text-shadow: 0 2px 12px rgba(216,133,173,.24);
@@ -542,7 +542,7 @@
   left: 8px;
   color: #b17a9b;
   content: "Meri ♡";
-  font-family: Georgia, serif;
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
   font-size: .88rem;
   font-style: italic;
   text-align: center;
@@ -591,7 +591,7 @@
   margin-right: auto;
   margin-left: auto;
   color: #80677b;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
   font-size: .96rem;
   line-height: 1.85;
 }
