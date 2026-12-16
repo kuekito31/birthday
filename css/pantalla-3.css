@@ -119,7 +119,7 @@
   animation: star-float 3.6s ease-in-out infinite alternate;
 }
 .wish-star span {
-  font-family: Georgia, serif;
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
   font-size: clamp(1.7rem, 3vw, 2.5rem);
   text-shadow: 0 0 12px #ffe5a4, 0 0 30px rgba(255,220,153,.7);
   transition: transform .5s ease;
@@ -220,7 +220,7 @@
   position: absolute;
   bottom: 1%;
   color: #c7b6d5;
-  font-family: Georgia, serif;
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
   font-size: .78rem;
   font-style: italic;
   letter-spacing: .08em;
@@ -260,7 +260,7 @@
   min-height: 2.8em;
   margin: 12px auto 0;
   color: #f2d9ec;
-  font-family: Georgia, serif;
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
   font-size: clamp(.9rem, 1.7vw, 1.05rem);
   line-height: 1.5;
   text-wrap: balance;
@@ -289,9 +289,9 @@
 .constellation-reveal.is-visible { opacity: 1; transform: translate(50%, 0) scale(1); }
 .reveal-sparkle { color: #ffe6ad; font-size: 1.5rem; }
 .reveal-overline { margin: 4px 0 8px; color: #d9b8dc; font-size: .62rem; font-weight: 800; letter-spacing: .2em; }
-.constellation-reveal h2 { margin: 0 0 9px; color: #ffe7f4; font-family: Georgia, serif; font-size: clamp(1.25rem, 3vw, 1.65rem); }
+.constellation-reveal h2 { margin: 0 0 9px; color: #ffe7f4; font-family: "Fredoka", "Trebuchet MS", sans-serif; font-size: clamp(1.25rem, 3vw, 1.65rem); }
 .constellation-reveal p:not(.reveal-overline) { margin: 0; color: #e2d5e8; font-size: .84rem; line-height: 1.55; }
-.reveal-signature { display: block; margin-top: 10px; color: #f0c3dc; font-family: Georgia, serif; font-style: italic; }
+.reveal-signature { display: block; margin-top: 10px; color: #f0c3dc; font-family: "Fredoka", "Trebuchet MS", sans-serif; font-style: italic; }
 .constellation-navigation { width: min(600px, calc(100% - 48px)); }
 .constellation-navigation .nav-soft-button { color: #e4d0e6; border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.09); box-shadow: 0 8px 28px rgba(0,0,0,.15); }
 .constellation-navigation .nav-soft-button--next { color: #e9c5dc; }
