@@ -1,7 +1,7 @@
 /* Base global: tipografía, reset y contenedor común. */
 :root {
   color-scheme: light;
-  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-family: var(--font-body);
   color: #713d5b;
   background: #fff3f8;
   --pink: #ee8db7;
@@ -12,13 +12,30 @@
   --yellow: #ffdc86;
   --mint: #a8dfce;
   --sky: #9ed9ed;
+  --font-display: "Fredoka", "Trebuchet MS", sans-serif;
+  --font-body: "Patrick Hand", "Segoe UI", sans-serif;
+  --font-hand: "Just Another Hand", cursive;
 }
 
 * { box-sizing: border-box; }
 
 html, body { min-width: 320px; min-height: 100%; margin: 0; }
 
-body { min-height: 100vh; }
+body { min-height: 100vh; font-family: var(--font-body); font-size: 1.08rem; }
+
+h1, h2, h3, h4, h5, h6,
+button, .eyebrow, .page-indicator {
+  font-family: var(--font-display);
+}
+
+button, input, textarea, select { font: inherit; }
+
+.little-note, .message-signature, .reveal-signature, .karaoke-signature {
+  font-family: var(--font-hand);
+  font-size: 1.35em;
+  font-weight: 400;
+  letter-spacing: .02em;
+}
 
 .birthday-page {
   position: relative;
