@@ -330,7 +330,7 @@
 .constellation-heading {
   pointer-events: none;
 }
-.wish-star--7 { left: 93%; top: 72%; animation-delay: -2.8s; }
+.wish-star--7 { right: 3%; left: auto; top: 72%; animation-delay: -2.8s; }
 .sky-decoration,
 .comet-layer {
   position: absolute;
@@ -424,5 +424,5 @@
 
 
 @media (max-width: 600px) {
-  .wish-star--7 { left: 91%; top: 69%; }
+  .wish-star--7 { right: 3%; left: auto; top: 69%; }
 }
