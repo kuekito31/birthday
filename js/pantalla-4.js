@@ -203,6 +203,18 @@ function changeScene(scene) {
 sceneButtons.forEach(button => button.addEventListener("click", () => changeScene(button.dataset.sceneButton)));
 
 cards.forEach(card => {
+  const infoButton = card.querySelector(".song-info-toggle");
+  const infoPanel = card.querySelector(".song-info");
+  if (infoButton && infoPanel) {
+    infoButton.addEventListener("click", () => {
+      const isOpen = infoButton.getAttribute("aria-expanded") === "true";
+      infoButton.setAttribute("aria-expanded", String(!isOpen));
+      infoButton.setAttribute("aria-label", isOpen ? "Mostrar título y artista" : "Ocultar título y artista");
+      infoButton.textContent = isOpen ? "⌄" : "⌃";
+      infoPanel.hidden = isOpen;
+    });
+  }
+
   const button = card.querySelector(".song-play");
   const audio = card.querySelector("audio");
   button.addEventListener("click", async () => {
