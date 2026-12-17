@@ -23,7 +23,7 @@ if (heartLayer && !reduceMotion) {
     heart.style.setProperty("--heart-duration", `${Math.random() * 9 + 12}s`);
     heart.style.setProperty("--heart-delay", `${-Math.random() * 20}s`);
     heart.style.setProperty("--heart-sway", `${Math.random() * 100 - 50}px`);
-    heart.style.setProperty("--heart-opacity", `${Math.random() * .2 + .34}`);
+    heart.style.setProperty("--heart-opacity", `${Math.random() * .2 + .70}`);
     heartLayer.appendChild(heart);
   }
 }
