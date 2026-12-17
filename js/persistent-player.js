@@ -7,7 +7,9 @@
   let musicStarted = false;
 
   window.addEventListener("message", event => {
-    if (event.origin !== window.location.origin || event.source !== frame.contentWindow) return;
+    const sameOrigin = event.origin === window.location.origin;
+    const localFileOrigin = window.location.protocol === "file:" && event.origin === "null";
+    if ((!sameOrigin && !localFileOrigin) || event.source !== frame.contentWindow) return;
     if (!event.data || typeof event.data !== "object") return;
 
     if (event.data.type === "birthday:start-music") {
