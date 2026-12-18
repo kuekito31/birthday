@@ -8,6 +8,8 @@ const progressText = document.querySelector("#star-progress-text");
 const progressFill = document.querySelector("#star-progress-fill");
 const message = document.querySelector("#star-message");
 const reveal = document.querySelector("#constellation-reveal");
+const flower = document.querySelector("#bloom-flower");
+const intro = document.querySelector("#constellation-intro");
 
 const wishes = [
   "Un 16 de Diciembre de 2005 nació Meri, una bebé tan linda y pequeña",
@@ -109,19 +111,31 @@ stars.forEach((star, index) => {
     if (found === stars.length) {
       sky.classList.add("all-found");
       garden.classList.add("is-blooming");
-      message.textContent = "Felicidades ♡";
-      reveal.hidden = false;
-      reveal.classList.add("is-visible");
-      if (motion && !reducedMotion) {
-        motion.fromTo(reveal, { autoAlpha: 0, y: 28, scale: 0.94 }, {
-          autoAlpha: 1, y: 0, scale: 1, duration: 1.15, ease: "back.out(1.25)"
-        });
-        motion.fromTo(".bloom-core", { scale: 0.7 }, {
-          scale: 1.16, duration: 0.65, yoyo: true, repeat: 1, ease: "power2.out"
-        });
-      }
+      // La séptima estrella conserva su deseo visible; ahora la flor desbloquea el cierre.
+      flower.disabled = false;
+      flower.classList.add("is-ready");
+      flower.setAttribute("aria-label", "Presiona la flor para descubrir el mensaje final");
+      intro.textContent = "Encontraste las siete estrellas... ahora presiona la flor del centro. ♡";
     }
   });
+});
+
+
+flower.addEventListener("click", () => {
+  if (flower.disabled || found !== stars.length || !reveal.hidden) return;
+
+  reveal.hidden = false;
+  reveal.classList.add("is-visible");
+  intro.textContent = "Un último mensajito, solo para ti. ♡";
+
+  if (motion && !reducedMotion) {
+    motion.fromTo(reveal, { autoAlpha: 0, y: 28, scale: 0.94 }, {
+      autoAlpha: 1, y: 0, scale: 1, duration: 1.15, ease: "back.out(1.25)"
+    });
+    motion.fromTo(".bloom-core", { scale: 0.7 }, {
+      scale: 1.16, duration: 0.65, yoyo: true, repeat: 1, ease: "power2.out"
+    });
+  }
 });
 
 if (reducedMotion) {
