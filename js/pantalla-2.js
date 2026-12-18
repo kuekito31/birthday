@@ -59,6 +59,20 @@ if (reasonTrack && reasonWindow) {
   const cards = Array.from(reasonTrack.querySelectorAll(".reason-card"));
   let activeIndex = 0;
 
+  // Las tarjetas laterales conservan una altura común y compacta.
+  // La tarjeta activa recupera su altura natural para mostrar todo su contenido.
+  function updateRestingCardHeight() {
+    cards.forEach(card => { card.style.height = "auto"; });
+    const heights = cards.map(card => card.getBoundingClientRect().height).sort((a, b) => a - b);
+    const middle = Math.floor(heights.length / 2);
+    const restingHeight = heights.length % 2
+      ? heights[middle]
+      : (heights[middle - 1] + heights[middle]) / 2;
+
+    reasonTrack.style.setProperty("--reason-card-rest-height", `${Math.round(restingHeight)}px`);
+    cards.forEach(card => { card.style.removeProperty("height"); });
+  }
+
   const dots = cards.map((card, index) => {
     const dot = document.createElement("button");
     dot.type = "button";
@@ -119,6 +133,17 @@ if (reasonTrack && reasonWindow) {
     if (Math.abs(difference) > 45) selectCard(activeIndex + (difference < 0 ? 1 : -1));
   }, { passive: true });
 
-  window.addEventListener("resize", renderCarousel);
+  window.addEventListener("resize", () => {
+    updateRestingCardHeight();
+    renderCarousel();
+  });
+  updateRestingCardHeight();
   renderCarousel();
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      updateRestingCardHeight();
+      renderCarousel();
+    });
+  }
 }
