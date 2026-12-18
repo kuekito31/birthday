@@ -163,13 +163,13 @@ function buildLivingLandscape() {
       const flower = document.createElement("span");
       flower.className = "random-flower";
       flower.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-      flower.style.left = (Math.random() * 100) + "%";
-      // El suelo ocupa el 36% inferior: repartir flores por toda esa superficie.
+      // Cada flor cruza todo el paisaje a una altura aleatoria del suelo.
+      flower.style.left = "0";
       flower.style.top = (64 + Math.random() * 34) + "%";
       flower.style.setProperty("--flower-size", (10 + Math.random() * 19) + "px");
-      flower.style.setProperty("--flower-duration", (7 + Math.random() * 10) + "s");
-      flower.style.setProperty("--flower-drift", (8 + Math.random() * 25) + "px");
-      flower.style.animationDelay = (-Math.random() * 12) + "s";
+      flower.style.setProperty("--flower-duration", (14 + Math.random() * 16) + "s");
+      flower.style.animationDirection = Math.random() > .5 ? "normal" : "reverse";
+      flower.style.animationDelay = (-Math.random() * 24) + "s";
       layer.appendChild(flower);
     }
   }
