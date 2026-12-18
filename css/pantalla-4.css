@@ -436,7 +436,7 @@
 /* Amanecer: comienza en penumbra y deja que el sol ilumine todo el paisaje. */
 .music-page.is-entering-dawn::before {
   position: absolute;
-  z-index: 4;
+  z-index: 2;
   inset: 0;
   content: "";
   pointer-events: none;
@@ -553,4 +553,10 @@
   .music-page.is-entering-dawn .music-meadow,
   .music-page.is-entering-dawn .music-hill,
   .meadow-flower { animation: none !important; }
+}
+
+.song-cloud .song-name,
+.song-cloud .song-artist {
+  position: relative;
+  z-index: 2;
 }
