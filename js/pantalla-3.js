@@ -91,13 +91,16 @@ stars.forEach((star, index) => {
       });
     }
     star.setAttribute("aria-pressed", "true");
+    // La estrella elegida conserva su propia línea, pero el deseo y el pétalo
+    // avanzan en orden según cuántas estrellas distintas se han descubierto.
     lines[index].classList.add("is-drawn");
-    petals[index].classList.add("is-awake");
+    petals[found].classList.add("is-awake");
+    const wishIndex = found;
     found += 1;
 
     progressText.textContent = `${found} de 7 luces encontradas`;
     progressFill.style.width = `${(found / stars.length) * 100}%`;
-    message.textContent = wishes[index];
+    message.textContent = wishes[wishIndex];
     garden.classList.add("is-growing");
 
     if (found === stars.length) {
