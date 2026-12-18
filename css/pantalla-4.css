@@ -1030,7 +1030,7 @@
 .music-page .music-forest,
 .music-page .music-meadow { display:none !important; }
 .music-page .music-random-scenery { z-index:2; }
-.music-page .travel-single { z-index:2; }
+.music-page .travel-single { z-index:9 !important; }
 .music-page .travel-single .travel-panel { overflow:visible; }
 .music-page .travel-single .random-tree {
   bottom:var(--tree-bottom, 12%);
