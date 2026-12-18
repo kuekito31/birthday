@@ -1,22 +1,37 @@
 /* Desplazamiento adaptable compartido para todas las pantallas.
-   Solo aparece cuando el contenido no cabe en la ventana. */
+   El sitio se muestra dentro de un iframe: por eso el scroll vive en
+   cada .birthday-page y no depende del body de la página interior. */
+
 html,
 body {
-  height: auto;
+  width: 100%;
+  height: 100%;
   min-height: 100%;
-  overflow-x: clip;
-  overflow-y: auto;
+  margin: 0;
+  overflow: hidden;
 }
 
 .birthday-page {
-  height: auto !important;
+  /* La pantalla ocupa el alto visible, pero su propio contenido puede crecer. */
+  height: 100vh !important;
+  height: 100svh !important;
   min-height: 100svh;
-  overflow-x: clip !important;
-  overflow-y: visible !important;
+  max-height: 100svh;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-width: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
-/* En ventanas bajas o estrechas, el contenido comienza arriba y puede desplazarse.
-   No se alteran tamaños, colores, animaciones ni componentes internos. */
+/* Evita que el contenido interno de la pantalla de canciones se recorte. */
+.music-page .music-shell {
+  height: auto !important;
+  min-height: 100%;
+}
+
+/* En ventanas bajas o estrechas, el contenido empieza arriba.
+   Así no queda centrado fuera de la zona visible. */
 @media (max-height: 760px), (max-width: 760px) {
   .birthday-page {
     place-items: start center;
@@ -29,13 +44,10 @@ body {
   .constellation-page,
   .music-page,
   .final-page {
-    height: auto !important;
+    height: 100vh !important;
+    height: 100svh !important;
     min-height: 100svh;
-  }
-
-  .music-page .music-shell {
-    height: auto !important;
-    min-height: 100svh;
+    max-height: 100svh;
   }
 
   .final-content {
