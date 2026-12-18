@@ -164,10 +164,6 @@ function buildLivingLandscape() {
   }
   scenery.appendChild(flowerLayer);
 
-  const walker = document.createElement("span");
-  walker.className = "little-walker";
-  walker.innerHTML = '<i></i><b></b><em></em>';
-  scenery.appendChild(walker);
   sky.insertBefore(scenery, sky.querySelector(".music-rain"));
 }
 
