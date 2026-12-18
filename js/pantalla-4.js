@@ -13,10 +13,10 @@ const subtitle = document.querySelector("#music-subtitle");
 const kicker = document.querySelector("#music-kicker");
 
 const sceneCopy = {
-  dawn: ["Un cielo que despierta", "Como esos comienzos que llegan despacito y lo llenan todo de luz.", "CUANDO EL MUNDO DESPIERTA"],
-  day: ["Canciones bajo el sol", "Hay melodías que hacen que hasta un día normal se sienta especial. ♡", "UNA BANDA SONORA PARA TI"],
-  sunset: ["Cuando el cielo se pinta de ti", "Para esos momentos que uno quisiera guardar un ratito más.", "UN POQUITO DE NOSTALGIA BONITA"],
-  night: ["Quédate un ratito aquí", "Esta última parte es solamente para ti.", "CUANDO TODO SE QUEDA EN SILENCIO"]
+  dawn: ["Cada mañana despierto feliz por ti", "Eres la luz que ilumina mis días", ""],
+  day: ["En el día no te saco de mi mente", "Por el día solo espero por ti y en volver a estar contigo ♡", ""],
+  sunset: ["En la tarde me desespero", "Al atardecer... espero con ansias nuestro reencuentro", ""],
+  night: ["La noche es dificil sin ti", "Esta última parte es solamente para ti.", ""]
 };
 
 // GSAP y tsParticles son locales; si no están disponibles, las animaciones CSS siguen funcionando.
