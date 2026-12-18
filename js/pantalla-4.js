@@ -157,38 +157,43 @@ function buildLivingLandscape() {
     }
   }
 
-  function addFlowers(panel, count) {
-    const symbols = ["✿", "❀", "✾", "❁"];
+  function addFlowers(layer, count) {
+    const symbols = ["✿", "❀", "✾", "❁", "✽"];
     for (let i = 0; i < count; i++) {
       const flower = document.createElement("span");
       flower.className = "random-flower";
       flower.textContent = symbols[Math.floor(Math.random() * symbols.length)];
       flower.style.left = (Math.random() * 100) + "%";
-      flower.style.bottom = (1 + Math.random() * 4) + "%";
-      flower.style.setProperty("--flower-size", (10 + Math.random() * 17) + "px");
-      flower.style.zIndex = String(7 + Math.floor(Math.random() * 2));
-      flower.style.animationDelay = (-Math.random() * 5) + "s";
-      panel.appendChild(flower);
+      // El suelo ocupa el 36% inferior: repartir flores por toda esa superficie.
+      flower.style.top = (64 + Math.random() * 34) + "%";
+      flower.style.setProperty("--flower-size", (10 + Math.random() * 19) + "px");
+      flower.style.setProperty("--flower-duration", (7 + Math.random() * 10) + "s");
+      flower.style.setProperty("--flower-drift", (8 + Math.random() * 25) + "px");
+      flower.style.animationDelay = (-Math.random() * 12) + "s";
+      layer.appendChild(flower);
     }
+  }
+
+  function addGround(panel) {
+    const ground = document.createElement("div");
+    ground.className = "travel-ground";
+    ground.innerHTML = '<span></span><span></span><span></span><span></span><span></span><span></span>';
+    panel.appendChild(ground);
   }
 
   for (let i = 0; i < 2; i++) {
     const panel = makePanel(i);
     addMountainRange(panel);
-    addTrees(panel, 10 + Math.floor(Math.random() * 7));
+    addGround(panel); // El suelo tapa la base de las montañas.
+    addTrees(panel, 10 + Math.floor(Math.random() * 7)); // Los árboles quedan delante del suelo.
   }
 
   scenery.appendChild(track);
 
-  const ground = document.createElement("div");
-  ground.className = "travel-ground";
-  ground.innerHTML = '<span></span><span></span><span></span><span></span><span></span><span></span>';
-  scenery.appendChild(ground);
-
-  // Flores a ras del suelo, en una capa superior para que no queden ocultas.
+  // Flores distribuidas por toda la franja del suelo, con movimiento suave.
   const flowerLayer = document.createElement("div");
   flowerLayer.className = "random-flower-layer";
-  addFlowers(flowerLayer, 34 + Math.floor(Math.random() * 15));
+  addFlowers(flowerLayer, 58 + Math.floor(Math.random() * 19));
   scenery.appendChild(flowerLayer);
 
   const cloudLayer = document.createElement("div");
