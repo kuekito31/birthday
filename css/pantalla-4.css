@@ -677,7 +677,7 @@
 .music-page[data-scene="night"] .random-flower { color:#d9dcfa; opacity:.65; }
 .music-page.is-entering-dawn .music-random-scenery { animation:dawn-land-awake 5.2s ease both; }
 @media(prefers-reduced-motion:reduce) {
-  .random-cloud,.little-walker,.little-walker em,.little-walker::after,.random-flower { animation:none !important; }
+  .random-cloud,.random-flower { animation:none !important; }
 }
 
 
