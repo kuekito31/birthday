@@ -20,7 +20,7 @@ const wishes = [
   "Pero a pesar de todo el dolor Meri siguío y sí... fue complicado llegar hasta aquí después de"
   + " 21 años",
   "Y sin darse cuenta un 23 de Junio de 2026 entro al directo de alguién...",
-  "Y ese alguién no sabia que esa primera interacción... comenzaría una nueva y linda historias"
+  "Y ese alguién no sabia que esa primera interacción... comenzaría una nueva y linda historia"
   +" con aquella chica llamada Meri ♡"
 ];
 
@@ -115,7 +115,7 @@ stars.forEach((star, index) => {
       flower.disabled = false;
       flower.classList.add("is-ready");
       flower.setAttribute("aria-label", "Presiona la flor para descubrir el mensaje final");
-      intro.textContent = "Encontraste las siete estrellas... ahora presiona la flor del centro. ♡";
+      intro.textContent = "Ahora presiona la flor del centro. ♡";
     }
   });
 });
