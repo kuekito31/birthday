@@ -168,7 +168,7 @@ function buildLivingLandscape() {
       flower.style.top = (64 + Math.random() * 34) + "%";
       flower.style.setProperty("--flower-size", (10 + Math.random() * 19) + "px");
       flower.style.setProperty("--flower-duration", (14 + Math.random() * 16) + "s");
-      flower.style.animationDirection = Math.random() > .5 ? "normal" : "reverse";
+      flower.style.animationDirection = "normal";
       flower.style.animationDelay = (-Math.random() * 24) + "s";
       layer.appendChild(flower);
     }
