@@ -426,3 +426,36 @@
 @media (max-width: 600px) {
   .wish-star--7 { right: 3%; left: auto; top: 69%; }
 }
+
+
+/* La flor central se convierte en el botón del mensaje final al completar las siete estrellas. */
+button.bloom-flower {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: not-allowed;
+}
+button.bloom-flower:disabled {
+  cursor: default;
+}
+button.bloom-flower.is-ready {
+  cursor: pointer;
+  pointer-events: auto;
+  filter: drop-shadow(0 0 34px rgba(255,193,227,.72));
+  animation: flower-invitation 1.8s ease-in-out infinite;
+}
+button.bloom-flower.is-ready:focus-visible {
+  outline: 2px solid #fff0bf;
+  outline-offset: 9px;
+  border-radius: 50%;
+}
+@keyframes flower-invitation {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.07; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button.bloom-flower.is-ready { animation: none; }
+}
