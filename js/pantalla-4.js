@@ -191,6 +191,8 @@ function changeScene(scene) {
     page.classList.remove("is-entering-dawn");
     void page.offsetWidth;
     page.classList.add("is-entering-dawn");
+  } else {
+    page.classList.remove("is-entering-dawn");
   }
 
   if (scene === "night") {
