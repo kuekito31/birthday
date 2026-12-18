@@ -1019,3 +1019,7 @@
   .travel-track { animation:none !important; }
   .random-cloud,.random-flower { animation:none !important; }
 }
+
+/* El recorrido queda delante de la pradera estática y detrás del contenido. */
+.music-page .music-random-scenery { z-index:2; }
+.music-page .music-meadow .meadow-flower { visibility:hidden; }
