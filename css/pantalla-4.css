@@ -1098,3 +1098,45 @@
 .music-page[data-scene="sunset"] .random-bird { color:rgba(83,58,76,var(--bird-opacity,.7)); }
 .music-page[data-scene="night"] .random-bird { color:rgba(224,231,255,var(--bird-opacity,.7)); text-shadow:0 0 5px rgba(202,218,255,.35); }
 @media(prefers-reduced-motion:reduce) { .random-bird { animation:none !important; display:none; } }
+
+
+/* Ajuste final del paisaje: suelo con color sólido, montañas elevadas detrás y flores a ras. */
+.music-page .travel-ground {
+  z-index:8 !important;
+  height:36% !important;
+  opacity:1 !important;
+  clip-path:inset(0) !important;
+  background:linear-gradient(180deg,rgba(49,83,69,.9) 0%,rgba(39,76,61,.97) 18%,#315b49 100%) !important;
+}
+.music-page[data-scene="dawn"] .travel-ground {
+  background:linear-gradient(180deg,rgba(132,86,112,.92),rgba(112,69,99,.98) 20%,#704b70) !important;
+}
+.music-page[data-scene="day"] .travel-ground {
+  background:linear-gradient(180deg,rgba(75,137,82,.94),rgba(54,119,72,.99) 20%,#39764d) !important;
+}
+.music-page[data-scene="sunset"] .travel-ground {
+  background:linear-gradient(180deg,rgba(139,83,83,.93),rgba(119,66,78,.99) 20%,#70475f) !important;
+}
+.music-page[data-scene="night"] .travel-ground {
+  background:linear-gradient(180deg,rgba(43,60,91,.94),rgba(31,47,77,.99) 20%,#1c304f) !important;
+}
+.music-page .travel-single .travel-mountain-range .random-mountain {
+  bottom:33% !important;
+  height:calc(var(--mountain-height) * 1.22) !important;
+  opacity:.62 !important;
+  filter:saturate(1.08);
+}
+.music-page .travel-single .random-mountain { z-index:0 !important; }
+.music-page .travel-ground { pointer-events:none; }
+.random-flower-layer {
+  position:absolute;
+  z-index:9;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+.random-flower-layer .random-flower {
+  bottom:0 !important;
+  z-index:9 !important;
+  text-shadow:0 1px 4px rgba(40,55,42,.35),0 0 8px rgba(255,244,211,.55);
+}
