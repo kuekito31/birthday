@@ -289,12 +289,37 @@ cards.forEach(card => {
   const infoButton = card.querySelector(".song-info-toggle");
   const infoPanel = card.querySelector(".song-info");
   if (infoButton && infoPanel) {
-    infoButton.addEventListener("click", () => {
+    const closeInfo = () => {
+      infoButton.setAttribute("aria-expanded", "false");
+      infoButton.setAttribute("aria-label", "Mostrar título y artista");
+      infoButton.textContent = "‹";
+      infoPanel.classList.remove("is-info-open");
+      window.setTimeout(() => { if (!infoPanel.classList.contains("is-info-open")) infoPanel.hidden = true; }, 320);
+    };
+    infoButton.addEventListener("click", (event) => {
+      event.stopPropagation();
       const isOpen = infoButton.getAttribute("aria-expanded") === "true";
-      infoButton.setAttribute("aria-expanded", String(!isOpen));
-      infoButton.setAttribute("aria-label", isOpen ? "Mostrar título y artista" : "Ocultar título y artista");
-      infoButton.textContent = isOpen ? "⌄" : "⌃";
-      infoPanel.hidden = isOpen;
+      if (isOpen) {
+        closeInfo();
+      } else {
+        // Solo una ficha abierta a la vez para mantener despejada la escena.
+        cards.forEach(other => {
+          const otherButton = other.querySelector(".song-info-toggle");
+          const otherPanel = other.querySelector(".song-info");
+          if (otherButton && otherPanel && other !== card) {
+            otherButton.setAttribute("aria-expanded", "false");
+            otherButton.setAttribute("aria-label", "Mostrar título y artista");
+            otherButton.textContent = "›";
+            otherPanel.classList.remove("is-info-open");
+            window.setTimeout(() => { if (!otherPanel.classList.contains("is-info-open")) otherPanel.hidden = true; }, 320);
+          }
+        });
+        infoPanel.hidden = false;
+        infoButton.setAttribute("aria-expanded", "true");
+        infoButton.setAttribute("aria-label", "Ocultar título y artista");
+        infoButton.textContent = "›";
+        requestAnimationFrame(() => infoPanel.classList.add("is-info-open"));
+      }
     });
   }
 
@@ -329,8 +354,10 @@ document.addEventListener("click", (event) => {
     if (toggle && panel) {
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Mostrar título y artista");
-      toggle.textContent = "⌄";
-      panel.hidden = true;
+      toggle.textContent = "›";
+      toggle.setAttribute("aria-label", "Mostrar título y artista");
+      panel.classList.remove("is-info-open");
+      window.setTimeout(() => { if (!panel.classList.contains("is-info-open")) panel.hidden = true; }, 320);
     }
   });
 });
@@ -342,8 +369,10 @@ document.addEventListener("keydown", (event) => {
     if (toggle && panel) {
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Mostrar título y artista");
-      toggle.textContent = "⌄";
-      panel.hidden = true;
+      toggle.textContent = "›";
+      toggle.setAttribute("aria-label", "Mostrar título y artista");
+      panel.classList.remove("is-info-open");
+      window.setTimeout(() => { if (!panel.classList.contains("is-info-open")) panel.hidden = true; }, 320);
     }
   });
 });
