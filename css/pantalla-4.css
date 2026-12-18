@@ -927,3 +927,95 @@
 .music-page[data-scene="night"] .random-mountain {
   background:linear-gradient(145deg,rgba(120,139,177,.52),rgba(32,47,78,.82)) !important;
 }
+
+
+/* RECORRIDO CONTINUO: paralaje en tres profundidades, como mirar el paisaje
+   desde un vehículo. Cada pista contiene dos tramos aleatorios que se repiten. */
+.music-random-scenery { position:absolute; z-index:1; inset:0; overflow:hidden; pointer-events:none; }
+.travel-track { position:absolute; inset:0 auto 0 0; width:200%; height:100%; display:flex; will-change:transform; animation:travel-scroll var(--travel-duration) linear infinite; }
+.travel-panel { position:relative; flex:0 0 50%; width:50%; height:100%; overflow:hidden; }
+.travel-far { z-index:0; opacity:.76; }
+.travel-middle { z-index:1; }
+.travel-near { z-index:3; }
+@keyframes travel-scroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+.travel-mountain-range { position:absolute; inset:0; }
+.travel-mountain-range .random-mountain {
+  position:absolute; bottom:23%; width:var(--mountain-size); height:var(--mountain-height);
+  border-radius:0; clip-path:polygon(0 100%,18% 48%,34% 69%,58% 0,78% 57%,100% 100%);
+  opacity:.34; background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(92,112,145,.56));
+}
+.random-lake {
+  position:absolute; z-index:1; bottom:18%; height:clamp(14px,2.2vh,25px);
+  border-radius:50%; opacity:.45;
+  background:linear-gradient(180deg,rgba(220,247,255,.95),rgba(111,174,194,.58));
+  box-shadow:0 0 24px rgba(214,241,255,.24);
+}
+.random-tree {
+  position:absolute; bottom:17%; width:var(--tree-size); height:var(--tree-tall);
+  opacity:var(--tree-depth); transform:translateX(-50%);
+  filter:drop-shadow(0 5px 7px rgba(40,61,64,.13));
+}
+.random-tree::before {
+  content:""; position:absolute; left:0; right:0; top:0; height:76%;
+  border-radius:48% 52% 45% 55%;
+  background:linear-gradient(145deg,#b1d4a3,#5f957d);
+  box-shadow:inset 5px 3px 10px rgba(255,255,255,.18),-9px 13px 0 -4px #83b38e,9px 15px 0 -5px #6e9e82;
+}
+.random-tree::after {
+  content:""; position:absolute; left:46%; bottom:0; width:9%; height:30%;
+  background:#8c705d; border-radius:5px;
+}
+.random-tree--distant { bottom:20%; transform:translateX(-50%) scale(.78); opacity:.72; }
+.random-tree--near { bottom:9%; transform:translateX(-50%) scale(1.22); }
+.random-flower {
+  position:absolute; z-index:4; font-size:var(--flower-size); color:#fff1d8;
+  text-shadow:0 0 9px rgba(255,244,211,.75);
+  animation:meadow-sway 3.8s ease-in-out infinite alternate;
+}
+.travel-ground {
+  position:absolute; z-index:4; left:0; right:0; bottom:0; height:17%;
+  overflow:hidden; opacity:.8;
+  background:linear-gradient(180deg,rgba(45,75,69,0),rgba(43,75,65,.28) 24%,rgba(35,62,57,.62));
+  clip-path:polygon(0 26%,8% 18%,15% 31%,24% 16%,33% 28%,42% 14%,51% 29%,60% 17%,70% 30%,80% 14%,90% 28%,100% 17%,100% 100%,0 100%);
+}
+.travel-ground span {
+  position:absolute; bottom:-18%; width:2px; height:70%;
+  background:rgba(225,239,192,.48); border-radius:100%;
+  transform:rotate(18deg);
+}
+.travel-ground span:nth-child(1) { left:8%; height:65%; }
+.travel-ground span:nth-child(2) { left:23%; height:92%; }
+.travel-ground span:nth-child(3) { left:39%; height:58%; }
+.travel-ground span:nth-child(4) { left:57%; height:85%; }
+.travel-ground span:nth-child(5) { left:76%; height:72%; }
+.travel-ground span:nth-child(6) { left:93%; height:96%; }
+
+.music-page[data-scene="dawn"] .random-tree::before { background:linear-gradient(145deg,#d7a5aa,#92718f) !important; box-shadow:inset 5px 3px 10px rgba(255,255,255,.18),-9px 13px 0 -4px #bd899d,9px 15px 0 -5px #98758f !important; }
+.music-page[data-scene="dawn"] .random-tree::after { background:#80616d !important; }
+.music-page[data-scene="dawn"] .random-flower { color:#ffe1df !important; }
+.music-page[data-scene="dawn"] .random-lake { background:linear-gradient(180deg,rgba(255,222,222,.92),rgba(164,126,159,.68)) !important; }
+.music-page[data-scene="dawn"] .random-mountain { background:linear-gradient(145deg,rgba(255,224,215,.72),rgba(145,105,139,.68)) !important; }
+.music-page[data-scene="day"] .random-tree::before { background:linear-gradient(145deg,#c5e7a2,#579d70) !important; }
+.music-page[data-scene="day"] .random-tree::after { background:#9b7654 !important; }
+.music-page[data-scene="day"] .random-flower { color:#fff4c7 !important; }
+.music-page[data-scene="day"] .random-lake { background:linear-gradient(180deg,rgba(222,250,255,.96),rgba(99,184,211,.72)) !important; }
+.music-page[data-scene="day"] .random-mountain { background:linear-gradient(145deg,rgba(222,246,205,.8),rgba(104,157,129,.58)) !important; }
+.music-page[data-scene="sunset"] .random-tree::before { background:linear-gradient(145deg,#e0a17c,#916078) !important; }
+.music-page[data-scene="sunset"] .random-tree::after { background:#78545a !important; }
+.music-page[data-scene="sunset"] .random-flower { color:#ffe0a8 !important; }
+.music-page[data-scene="sunset"] .random-lake { background:linear-gradient(180deg,rgba(255,220,178,.94),rgba(178,111,128,.7)) !important; }
+.music-page[data-scene="sunset"] .random-mountain { background:linear-gradient(145deg,rgba(255,201,158,.78),rgba(119,76,105,.68)) !important; }
+.music-page[data-scene="night"] .random-tree::before { background:linear-gradient(145deg,#7385a0,#30415f) !important; }
+.music-page[data-scene="night"] .random-tree::after { background:#27334c !important; }
+.music-page[data-scene="night"] .random-flower { color:#dce3ff !important; text-shadow:0 0 10px rgba(188,207,255,.9) !important; }
+.music-page[data-scene="night"] .random-lake { background:linear-gradient(180deg,rgba(190,211,255,.72),rgba(63,91,139,.78)) !important; }
+.music-page[data-scene="night"] .random-mountain { background:linear-gradient(145deg,rgba(120,139,177,.52),rgba(32,47,78,.82)) !important; }
+.music-page[data-scene="dawn"] .travel-ground { background:linear-gradient(180deg,rgba(115,76,105,0),rgba(115,76,105,.65)); }
+.music-page[data-scene="day"] .travel-ground { background:linear-gradient(180deg,rgba(45,100,65,0),rgba(45,100,65,.62)); }
+.music-page[data-scene="sunset"] .travel-ground { background:linear-gradient(180deg,rgba(105,64,82,0),rgba(105,64,82,.68)); }
+.music-page[data-scene="night"] .travel-ground { background:linear-gradient(180deg,rgba(20,35,61,0),rgba(20,35,61,.78)); }
+@media(prefers-reduced-motion:reduce) {
+  .travel-track { animation:none !important; }
+  .random-cloud,.random-flower { animation:none !important; }
+}
