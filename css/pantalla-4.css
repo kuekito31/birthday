@@ -1140,3 +1140,65 @@
   z-index:9 !important;
   text-shadow:0 1px 4px rgba(40,55,42,.35),0 0 8px rgba(255,244,211,.55);
 }
+
+
+/* Capas del paisaje: montañas al fondo, suelo delante y árboles por encima. */
+.music-page .travel-single .travel-panel { position:relative; overflow:hidden !important; }
+.music-page .travel-single .travel-mountain-range { z-index:0 !important; }
+.music-page .travel-single .travel-mountain-range .random-mountain {
+  bottom:33% !important;
+  height:calc(var(--mountain-height) * 1.22) !important;
+  opacity:.94 !important;
+  filter:saturate(.52) contrast(1.08);
+}
+.music-page .travel-single .travel-ground {
+  position:absolute !important;
+  left:0 !important;
+  right:0 !important;
+  bottom:0 !important;
+  width:100% !important;
+  height:36% !important;
+  z-index:3 !important;
+  opacity:1 !important;
+  clip-path:inset(0) !important;
+}
+.music-page .travel-single .random-tree {
+  z-index:5 !important;
+}
+.music-page .travel-single .random-tree[style*="z-index: 3"],
+.music-page .travel-single .random-tree[style*="z-index: 4"] { z-index:6 !important; }
+
+/* Montañas más definidas y con tonos menos verdes en cada momento. */
+.music-page[data-scene="dawn"] .random-mountain {
+  background:linear-gradient(145deg,#d9b1b0 0%,#8b718f 100%) !important;
+}
+.music-page[data-scene="day"] .random-mountain {
+  background:linear-gradient(145deg,#c3cec7 0%,#778c91 100%) !important;
+}
+.music-page[data-scene="sunset"] .random-mountain {
+  background:linear-gradient(145deg,#e0b092 0%,#896b83 100%) !important;
+}
+.music-page[data-scene="night"] .random-mountain {
+  background:linear-gradient(145deg,#9aa9c7 0%,#465879 100%) !important;
+}
+
+/* Flores repartidas por toda la altura del suelo, con un vaivén ligero. */
+.random-flower-layer {
+  z-index:10 !important;
+}
+.random-flower-layer .random-flower {
+  position:absolute;
+  bottom:auto !important;
+  z-index:10 !important;
+  line-height:1;
+  transform-origin:center bottom;
+  animation:flower-drift var(--flower-duration,10s) ease-in-out infinite alternate;
+}
+@keyframes flower-drift {
+  0% { transform:translate3d(0,0,0) rotate(-5deg); }
+  50% { transform:translate3d(calc(var(--flower-drift,16px) * .45),-5px,0) rotate(4deg); }
+  100% { transform:translate3d(var(--flower-drift,16px),1px,0) rotate(-3deg); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .random-flower-layer .random-flower { animation:none !important; }
+}
