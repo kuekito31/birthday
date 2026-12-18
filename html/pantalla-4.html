@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="../css/navegacion.css">
 </head>
 <body>
-  <main class="birthday-page music-page" id="music-page" data-scene="day">
+  <main class="birthday-page music-page is-entering-dawn" id="music-page" data-scene="dawn">
     <div class="music-sky-art" aria-hidden="true">
       <div class="music-sun"></div>
       <div class="music-cloud music-cloud--one"></div>
@@ -27,6 +27,17 @@
       <div class="music-cloud music-cloud--three"></div>
       <div class="music-hill music-hill--back"></div>
       <div class="music-hill"></div>
+      <div class="music-forest music-forest--far" aria-hidden="true">
+        <span class="land-tree land-tree--1"></span><span class="land-tree land-tree--2"></span>
+        <span class="land-tree land-tree--3"></span><span class="land-tree land-tree--4"></span>
+        <span class="land-tree land-tree--5"></span><span class="land-tree land-tree--6"></span>
+        <span class="land-tree land-tree--7"></span><span class="land-tree land-tree--8"></span>
+      </div>
+      <div class="music-meadow" aria-hidden="true">
+        <span class="meadow-flower meadow-flower--1">✿</span><span class="meadow-flower meadow-flower--2">✿</span>
+        <span class="meadow-flower meadow-flower--3">✧</span><span class="meadow-flower meadow-flower--4">✿</span>
+        <span class="meadow-grass"></span>
+      </div>
       <div class="music-stars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="music-rain" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="music-rain-particles" id="music-rain-particles" aria-hidden="true"></div>
@@ -40,8 +51,8 @@
       </header>
 
       <nav class="music-periods" aria-label="Momentos del día">
-        <button class="music-period" type="button" data-scene-button="dawn" aria-pressed="false">🌅 Amanecer</button>
-        <button class="music-period" type="button" data-scene-button="day" aria-pressed="true">☀️ Día</button>
+        <button class="music-period" type="button" data-scene-button="dawn" aria-pressed="true">🌅 Amanecer</button>
+        <button class="music-period" type="button" data-scene-button="day" aria-pressed="false">☀️ Día</button>
         <button class="music-period" type="button" data-scene-button="sunset" aria-pressed="false">🌇 Atardecer</button>
         <button class="music-period" type="button" data-scene-button="night" aria-pressed="false">🌙 Noche</button>
       </nav>
