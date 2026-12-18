@@ -106,22 +106,15 @@ function buildLivingLandscape() {
   scenery.className = "music-random-scenery";
   scenery.setAttribute("aria-hidden", "true");
 
-  // Capas repetibles: el fondo avanza despacio y el primer plano más rápido,
-  // creando paralaje como cuando miramos por la ventana de un automóvil.
-  const makeTrack = (className, duration) => {
-    const track = document.createElement("div");
-    track.className = className;
-    track.style.setProperty("--travel-duration", duration);
-    return track;
-  };
-  const farTrack = makeTrack("travel-track travel-far", "115s");
-  const middleTrack = makeTrack("travel-track travel-middle", "54s");
-  const nearTrack = makeTrack("travel-track travel-near", "23s");
+  // Una sola franja continua: los elementos comparten el mismo horizonte.
+  const track = document.createElement("div");
+  track.className = "travel-track travel-single";
+  track.style.setProperty("--travel-duration", "42s");
 
-  function makePanel(track, panelIndex) {
+  function makePanel(index) {
     const panel = document.createElement("div");
     panel.className = "travel-panel";
-    panel.dataset.panel = String(panelIndex);
+    panel.dataset.panel = String(index);
     track.appendChild(panel);
     return panel;
   }
@@ -133,65 +126,66 @@ function buildLivingLandscape() {
     for (let i = 0; i < count; i++) {
       const mountain = document.createElement("span");
       mountain.className = "random-mountain";
-      mountain.style.left = (i * (100 / count) + Math.random() * 8) + "%";
-      mountain.style.setProperty("--mountain-size", (105 + Math.random() * 155) + "px");
-      mountain.style.setProperty("--mountain-height", (65 + Math.random() * 90) + "px");
+      mountain.style.left = (i * (100 / count) + Math.random() * 7) + "%";
+      mountain.style.setProperty("--mountain-size", (120 + Math.random() * 180) + "px");
+      mountain.style.setProperty("--mountain-height", (65 + Math.random() * 95) + "px");
       range.appendChild(mountain);
     }
     panel.appendChild(range);
-    if (Math.random() > .28) {
+    if (Math.random() > .25) {
       const lake = document.createElement("span");
       lake.className = "random-lake";
       lake.style.left = (12 + Math.random() * 70) + "%";
-      lake.style.width = (100 + Math.random() * 150) + "px";
+      lake.style.width = (110 + Math.random() * 170) + "px";
       panel.appendChild(lake);
     }
   }
 
-  function addTrees(panel, count, className) {
+  function addTrees(panel, count) {
     for (let i = 0; i < count; i++) {
+      const depth = Math.random();
       const tree = document.createElement("span");
-      tree.className = className;
+      tree.className = "random-tree";
       tree.style.left = (2 + Math.random() * 96) + "%";
-      tree.style.setProperty("--tree-size", (28 + Math.random() * 58) + "px");
-      tree.style.setProperty("--tree-tall", (42 + Math.random() * 78) + "px");
-      tree.style.setProperty("--tree-depth", (0.48 + Math.random() * .52).toFixed(2));
+      tree.style.setProperty("--tree-depth", depth.toFixed(2));
+      // Cerca del horizonte: pequeño y asentado arriba. En primer plano: enorme.
+      tree.style.setProperty("--tree-size", (22 + depth * 92) + "px");
+      tree.style.setProperty("--tree-tall", (35 + depth * 132) + "px");
+      tree.style.bottom = (22 - depth * 17) + "%";
+      tree.style.zIndex = String(2 + Math.round(depth * 5));
       panel.appendChild(tree);
     }
   }
 
   function addFlowers(panel, count) {
-    const symbols = ["✿", "❀", "✾", "✧", "❁"];
+    const symbols = ["✿", "❀", "✾", "❁"];
     for (let i = 0; i < count; i++) {
       const flower = document.createElement("span");
       flower.className = "random-flower";
       flower.textContent = symbols[Math.floor(Math.random() * symbols.length)];
       flower.style.left = (Math.random() * 100) + "%";
-      flower.style.bottom = (5 + Math.random() * 38) + "%";
-      flower.style.setProperty("--flower-size", (11 + Math.random() * 19) + "px");
+      flower.style.bottom = (3 + Math.random() * 10) + "%";
+      flower.style.setProperty("--flower-size", (10 + Math.random() * 17) + "px");
+      flower.style.zIndex = String(7 + Math.floor(Math.random() * 2));
       flower.style.animationDelay = (-Math.random() * 5) + "s";
       panel.appendChild(flower);
     }
   }
 
   for (let i = 0; i < 2; i++) {
-    addMountainRange(makePanel(farTrack, i));
-    const middlePanel = makePanel(middleTrack, i);
-    addTrees(middlePanel, 5 + Math.floor(Math.random() * 5), "random-tree random-tree--distant");
-    const nearPanel = makePanel(nearTrack, i);
-    addTrees(nearPanel, 7 + Math.floor(Math.random() * 6), "random-tree random-tree--near");
-    addFlowers(nearPanel, 12 + Math.floor(Math.random() * 12));
+    const panel = makePanel(i);
+    addMountainRange(panel);
+    addTrees(panel, 10 + Math.floor(Math.random() * 7));
+    addFlowers(panel, 13 + Math.floor(Math.random() * 13));
   }
 
-  scenery.append(farTrack, middleTrack, nearTrack);
+  scenery.appendChild(track);
 
-  // Franjas de pasto en primer plano que cruzan continuamente bajo el paisaje.
   const ground = document.createElement("div");
   ground.className = "travel-ground";
   ground.innerHTML = '<span></span><span></span><span></span><span></span><span></span><span></span>';
   scenery.appendChild(ground);
 
-  // Las nubes conservan su movimiento propio y no forman parte del desplazamiento del suelo.
   const cloudLayer = document.createElement("div");
   cloudLayer.className = "random-cloud-layer";
   for (let i = 0; i < 5; i++) {
