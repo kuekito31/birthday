@@ -83,12 +83,20 @@ function animateSceneContent() {
 
 // Mensajes originales, no letras de canciones. Cambia el texto y la duración de cada uno.
 const nightMessages = [
-  { text: "Hay personas que llegan y, sin hacer ruido, vuelven más bonito el mundo.", duration: 6500 },
-  { text: "A veces una canción empieza a sonar... y de alguna manera termina recordándome a ti.", duration: 6500 },
-  { text: "Ojalá pudieras verte con un poquito de los ojos con los que te ven quienes te quieren.", duration: 7000 },
-  { text: "Porque tienes esa forma tan tuya de hacer especiales hasta los momentos más sencillos.", duration: 7000 },
-  { text: "Y si algún día la noche se siente demasiado larga, recuerda que también mereces cosas bonitas.", duration: 7500 },
-  { text: "Feliz cumpleaños, Meri. Que nunca te falten motivos para volver a sonreír. ♡", duration: 8000 }
+  { text: "Todas las canciones linda me recuerdan a ti", duration: 6500 },
+  { text: "No hay nada mas hermoso que estar contigo todos los días", duration: 6500 },
+  { text: "Y sí... No soy perfecto, tengo muchas cosas que posiblemente no te gustan", duration: 7000 },
+  { text: "Pero... creeme que trato mucho de mejorar por ti", duration: 7000 },
+  { text: "Te amo muchisimo... más que nada en el mundo", duration: 7500 },
+  { text: "Y en verdad espero hacerte muy feliz hoy, mañana y siempre", duration: 7500 },
+  { text: "Que el amor que tengo para ti calme todo tu dolor...", duration: 7500 },
+  { text: "Y que recuerdes quien eres, lo mucho que importas y todo lo valioso de ti", duration: 7500 },
+  { text: "No se que depara el futuro... pero...", duration: 7500 },
+  { text: "Espero poder seguir compartiendo lindos momentos contigo ♡", duration: 8000 },
+  { text: "Y poder seguir siendo muy amado por ti ♡", duration: 8000 },
+  { text: "Te amo como no tienes idea... y te eligo a ti... y solo a ti", duration: 8000 },
+  { text: "Aquí y en todos los universos te eligo a ti...", duration: 8000 },
+  { text: "Feliz cumpleaños mi amor y sonrie.. me gusta verte feliz ♡", duration: 8000 }
 ];
 
 let activeScene = "dawn";
@@ -278,11 +286,11 @@ function enterNight() {
     motion.fromTo(finalBlock, { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 1, ease: "power3.out" });
   }
   nightAudioToggle.textContent = "Ⅱ Pausar canción";
-  status.textContent = "Un último momento para ti… ♡";
+  status.textContent = "Te amo... ♡";
 
   playback.then(() => {
     nightAudioToggle.textContent = "Ⅱ Pausar canción";
-    status.textContent = "La lluvia acompaña esta canción y estos pequeños mensajes. ♡";
+    status.textContent = "La lluvia moja, pero mas me mojo al verte bb. ♡";
   }).catch(() => {
     nightAudioToggle.textContent = "▶ Reproducir canción";
     status.textContent = "No se pudo reproducir assets/audio/noche-1.mp3. Revisa que el archivo exista.";
@@ -294,7 +302,7 @@ nightAudioToggle.addEventListener("click", async () => {
     try {
       await finalAudio.play();
       nightAudioToggle.textContent = "Ⅱ Pausar canción";
-      status.textContent = "La lluvia sigue acompañando tus mensajes. ♡";
+      status.textContent = "La lluvia moja, pero mas me mojo al verte bb. ♡";
     } catch (error) {
       status.textContent = "No se encontró el audio. Revisa assets/audio/noche-1.mp3.";
     }
