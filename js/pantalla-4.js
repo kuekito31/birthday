@@ -242,6 +242,7 @@ function stopKaraoke() {
   karaokeTimer = null;
   finalAudio.pause();
   finalAudio.currentTime = 0;
+  if (nightAudioToggle) nightAudioToggle.textContent = "▶ Reproducir canción";
 }
 
 function showNightMessage() {
@@ -263,6 +264,8 @@ function showNightMessage() {
 function enterNight() {
   // Se solicita la reproducción en el mismo instante del clic en «Noche»,
   // antes de cualquier otra operación que pueda perder el permiso de autoplay.
+  finalAudio.pause();
+  finalAudio.currentTime = 0;
   const playback = finalAudio.play();
 
   stopSongCards();
@@ -282,7 +285,7 @@ function enterNight() {
     status.textContent = "La lluvia acompaña esta canción y estos pequeños mensajes. ♡";
   }).catch(() => {
     nightAudioToggle.textContent = "▶ Reproducir canción";
-    status.textContent = "Añade tu canción en assets/audio/noche-final.mp3 y pulsa reproducir aquí.";
+    status.textContent = "No se pudo reproducir assets/audio/noche-1.mp3. Revisa que el archivo exista.";
   });
 }
 
@@ -293,7 +296,7 @@ nightAudioToggle.addEventListener("click", async () => {
       nightAudioToggle.textContent = "Ⅱ Pausar canción";
       status.textContent = "La lluvia sigue acompañando tus mensajes. ♡";
     } catch (error) {
-      status.textContent = "No se encontró el audio. Revisa assets/audio/noche-final.mp3.";
+      status.textContent = "No se encontró el audio. Revisa assets/audio/noche-1.mp3.";
     }
   } else {
     finalAudio.pause();
@@ -434,9 +437,12 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden && activeScene === "night") finalAudio.pause();
-  else if (!document.hidden && activeScene === "night" && !finalAudio.ended) finalAudio.play().catch(() => {});
+  // Si se cambia a otra pestaña, la canción nocturna se detiene y no se reanuda sola.
+  if (document.hidden && activeScene === "night") stopKaraoke();
 });
+
+// También detener el audio si se abandona o se recarga esta pantalla.
+window.addEventListener("pagehide", stopKaraoke);
 
 // La página comienza en Amanecer; el audio nocturno solo se solicita al pulsar Noche.
 buildLivingLandscape();
