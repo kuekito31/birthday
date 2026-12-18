@@ -560,3 +560,142 @@
   position: relative;
   z-index: 2;
 }
+
+
+/* Ajustes de separación: cuatro nubes más compactas y con aire entre ellas. */
+.music-cloud-list {
+  width: min(690px, 100%);
+  column-gap: clamp(28px, 4.4vw, 54px);
+  row-gap: clamp(18px, 2.7vh, 28px);
+}
+.song-cloud {
+  min-height: clamp(138px, 19vh, 166px);
+  padding: 9px 12px;
+}
+.song-cloud::before { left: 13%; width: 40%; height: 42%; }
+.song-cloud::after { right: 11%; width: 34%; height: 36%; }
+.song-cloud .song-info-toggle {
+  z-index: 9 !important;
+  bottom: 10px;
+  right: 12px;
+  pointer-events: auto;
+}
+.song-cloud .song-info {
+  z-index: 7;
+  bottom: 48px;
+  pointer-events: none;
+}
+.song-cloud .song-cover,
+.song-cloud .song-play { z-index: 3; }
+@media(max-width:760px) {
+  .music-cloud-list { width: min(590px, 100%); column-gap: 18px; row-gap: 14px; }
+  .song-cloud { min-height: clamp(128px, 18vh, 150px); }
+  .song-cloud .song-info-toggle { z-index: 9 !important; }
+}
+
+/* Navegación clara y legible sobre el paisaje, sin texto blanco perdido. */
+.music-page .page-navigation.music-nav {
+  color: #715774 !important;
+  border: 1px solid rgba(255,255,255,.88) !important;
+  background: rgba(255,249,253,.94) !important;
+  box-shadow: 0 9px 30px rgba(46,39,73,.22) !important;
+}
+.music-page .page-navigation.music-nav .nav-soft-button,
+.music-page .page-navigation.music-nav .page-indicator {
+  color: #705274 !important;
+  text-shadow: none !important;
+  font-weight: 800;
+}
+.music-page .page-navigation.music-nav .nav-soft-button {
+  border-color: rgba(157,115,155,.28) !important;
+  background: rgba(255,255,255,.82) !important;
+}
+.music-page .page-navigation.music-nav .page-indicator i {
+  background: rgba(132,91,132,.58) !important;
+}
+.music-page .page-navigation.music-nav .nav-soft-button--next { color: #528b70 !important; }
+
+/* Paisaje variable generado al entrar: montañas, lago, arbolitos y flores. */
+.music-random-scenery { position:absolute; z-index:1; inset:0; overflow:hidden; pointer-events:none; }
+.random-cloud-layer,.random-mountain-layer,.random-tree-layer,.random-flower-layer {
+  position:absolute; inset:0; pointer-events:none;
+}
+.random-cloud {
+  position:absolute; left:-24%; width:clamp(90px,12vw,170px); height:30px;
+  border-radius:999px; opacity:.62; transform:scale(var(--cloud-scale,1));
+  background:rgba(255,255,255,.56);
+  filter:drop-shadow(0 7px 12px rgba(69,89,130,.08));
+  animation:random-cloud-cross var(--cloud-duration,42s) linear infinite;
+}
+.random-cloud::before,.random-cloud::after {
+  content:""; position:absolute; bottom:8px; border-radius:50%; background:inherit;
+}
+.random-cloud::before { left:17%; width:42%; height:45px; }
+.random-cloud::after { right:15%; width:35%; height:36px; }
+.random-cloud--2 { height:22px; border-radius:60% 40% 50% 50%; opacity:.45; }
+.random-cloud--2::before { height:34px; width:34%; }
+.random-cloud--2::after { height:26px; width:48%; }
+.random-cloud--3 { height:38px; opacity:.38; }
+.random-cloud--3::before { height:58px; width:52%; }
+.random-cloud--3::after { height:42px; width:31%; }
+@keyframes random-cloud-cross { from { left:-25%; } to { left:110%; } }
+.random-mountain {
+  position:absolute; bottom:22%; width:var(--mountain-size); height:calc(var(--mountain-size) * .72);
+  border-radius:55% 55% 0 0; opacity:.24;
+  background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(99,119,148,.5));
+  clip-path:polygon(0 100%,50% 0,100% 100%);
+}
+.random-lake {
+  position:absolute; z-index:1; bottom:14%; width:clamp(90px,13vw,190px); height:18px;
+  border-radius:50%; opacity:.4;
+  background:linear-gradient(180deg,rgba(218,246,255,.9),rgba(111,174,194,.5));
+  box-shadow:0 0 18px rgba(214,241,255,.25);
+}
+.random-tree {
+  position:absolute; bottom:17%; width:var(--tree-size); height:var(--tree-tall);
+  opacity:var(--tree-depth); transform:translateX(-50%);
+  filter:drop-shadow(0 5px 7px rgba(40,61,64,.12));
+}
+.random-tree::before {
+  content:""; position:absolute; left:0; right:0; top:0; height:76%;
+  border-radius:48% 52% 45% 55%;
+  background:linear-gradient(145deg,#b1d4a3,#5f957d);
+  box-shadow:inset 5px 3px 10px rgba(255,255,255,.18),-9px 13px 0 -4px #83b38e,9px 15px 0 -5px #6e9e82;
+}
+.random-tree::after {
+  content:""; position:absolute; left:46%; bottom:0; width:9%; height:30%;
+  background:#8c705d; border-radius:5px;
+}
+.random-flower {
+  position:absolute; font-size:var(--flower-size); color:#fff1d8;
+  text-shadow:0 0 9px rgba(255,244,211,.75);
+  animation:meadow-sway 4s ease-in-out infinite alternate;
+}
+.little-walker {
+  position:absolute; z-index:4; bottom:17%; left:-5%; width:12px; height:36px;
+  animation:little-walk 27s linear infinite; opacity:.7;
+}
+.little-walker i {
+  position:absolute; top:0; left:4px; width:7px; height:7px;
+  border-radius:50%; background:#514b62;
+}
+.little-walker b {
+  position:absolute; top:7px; left:5px; width:5px; height:15px;
+  border-radius:5px; background:#514b62;
+}
+.little-walker em,.little-walker::after {
+  position:absolute; top:19px; left:4px; width:3px; height:13px;
+  content:""; border-radius:4px; background:#514b62; transform-origin:top;
+  animation:walker-legs .38s ease-in-out infinite alternate;
+}
+.little-walker::after { left:7px; animation-delay:-.38s; }
+@keyframes little-walk { from { left:-5%; } to { left:105%; } }
+@keyframes walker-legs { from { transform:rotate(22deg); } to { transform:rotate(-22deg); } }
+.music-page[data-scene="dawn"] .random-tree::before { background:linear-gradient(145deg,#c8a0a1,#80677f); }
+.music-page[data-scene="sunset"] .random-tree::before { background:linear-gradient(145deg,#d59a82,#785a76); }
+.music-page[data-scene="night"] .random-tree::before { background:linear-gradient(145deg,#66758d,#2d3d5d); }
+.music-page[data-scene="night"] .random-flower { color:#d9dcfa; opacity:.65; }
+.music-page.is-entering-dawn .music-random-scenery { animation:dawn-land-awake 5.2s ease both; }
+@media(prefers-reduced-motion:reduce) {
+  .random-cloud,.little-walker,.little-walker em,.little-walker::after,.random-flower { animation:none !important; }
+}
