@@ -164,7 +164,7 @@ function buildLivingLandscape() {
       flower.className = "random-flower";
       flower.textContent = symbols[Math.floor(Math.random() * symbols.length)];
       flower.style.left = (Math.random() * 100) + "%";
-      flower.style.bottom = (3 + Math.random() * 10) + "%";
+      flower.style.bottom = (1 + Math.random() * 4) + "%";
       flower.style.setProperty("--flower-size", (10 + Math.random() * 17) + "px");
       flower.style.zIndex = String(7 + Math.floor(Math.random() * 2));
       flower.style.animationDelay = (-Math.random() * 5) + "s";
@@ -176,7 +176,6 @@ function buildLivingLandscape() {
     const panel = makePanel(i);
     addMountainRange(panel);
     addTrees(panel, 10 + Math.floor(Math.random() * 7));
-    addFlowers(panel, 13 + Math.floor(Math.random() * 13));
   }
 
   scenery.appendChild(track);
@@ -185,6 +184,12 @@ function buildLivingLandscape() {
   ground.className = "travel-ground";
   ground.innerHTML = '<span></span><span></span><span></span><span></span><span></span><span></span>';
   scenery.appendChild(ground);
+
+  // Flores a ras del suelo, en una capa superior para que no queden ocultas.
+  const flowerLayer = document.createElement("div");
+  flowerLayer.className = "random-flower-layer";
+  addFlowers(flowerLayer, 34 + Math.floor(Math.random() * 15));
+  scenery.appendChild(flowerLayer);
 
   const cloudLayer = document.createElement("div");
   cloudLayer.className = "random-cloud-layer";
