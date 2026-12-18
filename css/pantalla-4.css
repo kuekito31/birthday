@@ -1182,7 +1182,7 @@
   background:linear-gradient(145deg,#9aa9c7 0%,#465879 100%) !important;
 }
 
-/* Flores repartidas por toda la altura del suelo, con un vaivén ligero. */
+/* Flores que recorren el suelo de lado a lado, a distintas alturas y velocidades. */
 .random-flower-layer {
   z-index:10 !important;
 }
@@ -1192,12 +1192,15 @@
   z-index:10 !important;
   line-height:1;
   transform-origin:center bottom;
-  animation:flower-drift var(--flower-duration,10s) ease-in-out infinite alternate;
+  animation:flower-cross var(--flower-duration,20s) linear infinite;
+  will-change:transform;
 }
-@keyframes flower-drift {
-  0% { transform:translate3d(0,0,0) rotate(-5deg); }
-  50% { transform:translate3d(calc(var(--flower-drift,16px) * .45),-5px,0) rotate(4deg); }
-  100% { transform:translate3d(var(--flower-drift,16px),1px,0) rotate(-3deg); }
+@keyframes flower-cross {
+  0% { transform:translate3d(-10vw,0,0) rotate(-7deg); }
+  25% { transform:translate3d(18vw,-5px,0) rotate(5deg); }
+  50% { transform:translate3d(50vw,2px,0) rotate(-4deg); }
+  75% { transform:translate3d(82vw,-4px,0) rotate(6deg); }
+  100% { transform:translate3d(110vw,0,0) rotate(-5deg); }
 }
 @media(prefers-reduced-motion:reduce) {
   .random-flower-layer .random-flower { animation:none !important; }
