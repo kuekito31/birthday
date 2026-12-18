@@ -671,26 +671,6 @@
   text-shadow:0 0 9px rgba(255,244,211,.75);
   animation:meadow-sway 4s ease-in-out infinite alternate;
 }
-.little-walker {
-  position:absolute; z-index:4; bottom:17%; left:-5%; width:12px; height:36px;
-  animation:little-walk 27s linear infinite; opacity:.7;
-}
-.little-walker i {
-  position:absolute; top:0; left:4px; width:7px; height:7px;
-  border-radius:50%; background:#514b62;
-}
-.little-walker b {
-  position:absolute; top:7px; left:5px; width:5px; height:15px;
-  border-radius:5px; background:#514b62;
-}
-.little-walker em,.little-walker::after {
-  position:absolute; top:19px; left:4px; width:3px; height:13px;
-  content:""; border-radius:4px; background:#514b62; transform-origin:top;
-  animation:walker-legs .38s ease-in-out infinite alternate;
-}
-.little-walker::after { left:7px; animation-delay:-.38s; }
-@keyframes little-walk { from { left:-5%; } to { left:105%; } }
-@keyframes walker-legs { from { transform:rotate(22deg); } to { transform:rotate(-22deg); } }
 .music-page[data-scene="dawn"] .random-tree::before { background:linear-gradient(145deg,#c8a0a1,#80677f); }
 .music-page[data-scene="sunset"] .random-tree::before { background:linear-gradient(145deg,#d59a82,#785a76); }
 .music-page[data-scene="night"] .random-tree::before { background:linear-gradient(145deg,#66758d,#2d3d5d); }
@@ -824,4 +804,109 @@
 }
 @media(prefers-reduced-motion:reduce) {
   .song-cloud .song-info,.song-cloud .song-cover { transition:none; }
+}
+
+
+/* Paletas completas del paisaje: ningún elemento conserva verdes fuera de tono. */
+/* Amanecer: malvas, rosa empolvado y tierra cálida. */
+.music-page[data-scene="dawn"] .music-meadow {
+  background: linear-gradient(180deg, rgba(202,151,157,0), rgba(172,119,137,.48) 32%, rgba(105,79,112,.86));
+}
+.music-page[data-scene="dawn"] .meadow-grass {
+  background: linear-gradient(180deg, #c9959b, #896d8d 72%, #655777);
+}
+.music-page[data-scene="dawn"] .land-tree::after { background: linear-gradient(90deg,#705665,#a27a78,#705665); }
+.music-page[data-scene="dawn"] .meadow-flower,
+.music-page[data-scene="dawn"] .random-flower { color:#ffe1df; }
+.music-page[data-scene="dawn"] .random-tree::before {
+  background: linear-gradient(145deg,#d6a6a7,#886b89);
+  box-shadow: inset 5px 3px 10px rgba(255,255,255,.18),-9px 13px 0 -4px #b98794,9px 15px 0 -5px #98748f;
+}
+.music-page[data-scene="dawn"] .random-tree::after { background:#80636a; }
+.music-page[data-scene="dawn"] .random-lake {
+  background: linear-gradient(180deg,rgba(255,222,222,.92),rgba(164,126,159,.68));
+  box-shadow:0 0 18px rgba(255,214,214,.28);
+}
+.music-page[data-scene="dawn"] .random-mountain {
+  background:linear-gradient(145deg,rgba(255,224,215,.72),rgba(145,105,139,.68));
+}
+
+/* Día: verdes frescos, hojas luminosas y agua azul clara. */
+.music-page[data-scene="day"] .music-meadow {
+  background:linear-gradient(180deg,rgba(164,211,133,0),rgba(119,180,112,.48) 32%,rgba(68,137,91,.82));
+}
+.music-page[data-scene="day"] .meadow-grass {
+  background:linear-gradient(180deg,#b8d98c,#77b56f 72%,#4d9368);
+}
+.music-page[data-scene="day"] .land-tree::before {
+  background:linear-gradient(145deg,#b5df9a,#57966c 78%);
+  box-shadow:-17px 19px 0 -7px #8fc27e,17px 22px 0 -8px #6fae79,0 36px 0 -13px #4f8967;
+}
+.music-page[data-scene="day"] .land-tree::after { background:linear-gradient(90deg,#80624b,#b58a60,#80624b); }
+.music-page[data-scene="day"] .meadow-flower,
+.music-page[data-scene="day"] .random-flower { color:#fff4c7; }
+.music-page[data-scene="day"] .random-tree::before {
+  background:linear-gradient(145deg,#c5e7a2,#579d70);
+  box-shadow:inset 5px 3px 10px rgba(255,255,255,.2),-9px 13px 0 -4px #91c77f,9px 15px 0 -5px #6eae7d;
+}
+.music-page[data-scene="day"] .random-tree::after { background:#9b7654; }
+.music-page[data-scene="day"] .random-lake {
+  background:linear-gradient(180deg,rgba(222,250,255,.96),rgba(99,184,211,.72));
+  box-shadow:0 0 18px rgba(157,226,255,.35);
+}
+.music-page[data-scene="day"] .random-mountain {
+  background:linear-gradient(145deg,rgba(222,246,205,.8),rgba(104,157,129,.58));
+}
+
+/* Atardecer: terracota, cobre, ciruela y reflejos dorados. */
+.music-page[data-scene="sunset"] .music-meadow {
+  background:linear-gradient(180deg,rgba(210,139,111,0),rgba(166,91,93,.52) 32%,rgba(77,58,91,.88));
+}
+.music-page[data-scene="sunset"] .meadow-grass {
+  background:linear-gradient(180deg,#d69a7e,#a66d78 68%,#694f70);
+}
+.music-page[data-scene="sunset"] .land-tree::after { background:linear-gradient(90deg,#624b55,#a47761,#624b55); }
+.music-page[data-scene="sunset"] .meadow-flower,
+.music-page[data-scene="sunset"] .random-flower { color:#ffe0a8; }
+.music-page[data-scene="sunset"] .random-tree::before {
+  background:linear-gradient(145deg,#e0a17c,#916078);
+  box-shadow:inset 5px 3px 10px rgba(255,255,255,.18),-9px 13px 0 -4px #c17f70,9px 15px 0 -5px #956579;
+}
+.music-page[data-scene="sunset"] .random-tree::after { background:#78545a; }
+.music-page[data-scene="sunset"] .random-lake {
+  background:linear-gradient(180deg,rgba(255,220,178,.94),rgba(178,111,128,.7));
+  box-shadow:0 0 18px rgba(255,184,139,.32);
+}
+.music-page[data-scene="sunset"] .random-mountain {
+  background:linear-gradient(145deg,rgba(255,201,158,.78),rgba(119,76,105,.68));
+}
+
+/* Noche: pinos azulados, pradera índigo y flores de luz fría. */
+.music-page[data-scene="night"] .music-meadow {
+  background:linear-gradient(180deg,rgba(48,63,91,0),rgba(36,48,78,.62) 32%,rgba(17,28,53,.94));
+}
+.music-page[data-scene="night"] .meadow-grass {
+  background:linear-gradient(180deg,#4a5877,#293957 72%,#182844);
+}
+.music-page[data-scene="night"] .land-tree::before {
+  background:linear-gradient(145deg,#61738d,#263650 78%);
+  box-shadow:-17px 19px 0 -7px #435875,17px 22px 0 -8px #344967,0 36px 0 -13px #202f4c;
+}
+.music-page[data-scene="night"] .land-tree::after { background:#29334d; }
+.music-page[data-scene="night"] .meadow-flower,
+.music-page[data-scene="night"] .random-flower {
+  color:#dce3ff;
+  text-shadow:0 0 10px rgba(188,207,255,.9);
+}
+.music-page[data-scene="night"] .random-tree::before {
+  background:linear-gradient(145deg,#7385a0,#30415f);
+  box-shadow:inset 5px 3px 10px rgba(220,232,255,.14),-9px 13px 0 -4px #4c6282,9px 15px 0 -5px #394d6c;
+}
+.music-page[data-scene="night"] .random-tree::after { background:#27334c; }
+.music-page[data-scene="night"] .random-lake {
+  background:linear-gradient(180deg,rgba(190,211,255,.72),rgba(63,91,139,.78));
+  box-shadow:0 0 22px rgba(126,160,224,.28);
+}
+.music-page[data-scene="night"] .random-mountain {
+  background:linear-gradient(145deg,rgba(120,139,177,.52),rgba(32,47,78,.82));
 }
