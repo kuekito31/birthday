@@ -151,7 +151,7 @@ function buildLivingLandscape() {
       // Cerca del horizonte: pequeño y asentado arriba. En primer plano: enorme.
       tree.style.setProperty("--tree-size", (22 + depth * 92) + "px");
       tree.style.setProperty("--tree-tall", (35 + depth * 132) + "px");
-      tree.style.bottom = (22 - depth * 17) + "%";
+      tree.style.bottom = (32.5 + (Math.random() * 1.5 - 0.75)) + "%";
       tree.style.zIndex = String(2 + Math.round(depth * 5));
       panel.appendChild(tree);
     }
