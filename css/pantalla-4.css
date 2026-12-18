@@ -1059,3 +1059,42 @@
 .music-page[data-scene="day"] .random-tree { color:#579d70; }
 .music-page[data-scene="sunset"] .random-tree { color:#916078; }
 .music-page[data-scene="night"] .random-tree { color:#30415f; }
+
+
+/* Suelo más alto y con una línea de horizonte completamente recta. */
+.music-page .travel-ground {
+  height: 36% !important;
+  z-index: 1 !important;
+  clip-path: inset(10% 0 0 0) !important;
+  opacity: .9;
+  background:linear-gradient(180deg,rgba(45,75,69,0) 0%,rgba(43,75,65,.28) 12%,rgba(35,62,57,.72) 100%);
+}
+.music-page[data-scene="dawn"] .travel-ground { background:linear-gradient(180deg,rgba(115,76,105,0),rgba(115,76,105,.72)) !important; }
+.music-page[data-scene="day"] .travel-ground { background:linear-gradient(180deg,rgba(45,100,65,0),rgba(45,100,65,.7)) !important; }
+.music-page[data-scene="sunset"] .travel-ground { background:linear-gradient(180deg,rgba(105,64,82,0),rgba(105,64,82,.76)) !important; }
+.music-page[data-scene="night"] .travel-ground { background:linear-gradient(180deg,rgba(20,35,61,0),rgba(20,35,61,.84)) !important; }
+
+/* Aves pequeñas que atraviesan el cielo a distintas alturas y velocidades. */
+.random-bird-layer { position:absolute; z-index:4; inset:0; overflow:hidden; pointer-events:none; }
+.random-bird {
+  position:absolute;
+  left:-8%;
+  color:rgba(65,78,91,var(--bird-opacity,.7));
+  font-family:Georgia,serif;
+  font-size:var(--bird-size,18px);
+  font-weight:700;
+  line-height:1;
+  text-shadow:0 1px 2px rgba(255,255,255,.2);
+  transform:rotate(var(--bird-tilt,0deg));
+  animation:bird-cross var(--bird-duration,32s) linear infinite;
+  will-change:transform,left;
+}
+@keyframes bird-cross {
+  0% { left:-8%; transform:translateY(0) rotate(var(--bird-tilt,0deg)) scale(.9); }
+  45% { transform:translateY(-12px) rotate(calc(var(--bird-tilt,0deg) - 5deg)) scale(1); }
+  100% { left:108%; transform:translateY(5px) rotate(var(--bird-tilt,0deg)) scale(.92); }
+}
+.music-page[data-scene="dawn"] .random-bird { color:rgba(91,67,91,var(--bird-opacity,.7)); }
+.music-page[data-scene="sunset"] .random-bird { color:rgba(83,58,76,var(--bird-opacity,.7)); }
+.music-page[data-scene="night"] .random-bird { color:rgba(224,231,255,var(--bird-opacity,.7)); text-shadow:0 0 5px rgba(202,218,255,.35); }
+@media(prefers-reduced-motion:reduce) { .random-bird { animation:none !important; display:none; } }
