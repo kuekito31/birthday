@@ -10,13 +10,16 @@ const message = document.querySelector("#star-message");
 const reveal = document.querySelector("#constellation-reveal");
 
 const wishes = [
-  "Que nunca te falten razones pequeñas para sonreír. 🌷",
-  "Que siempre encuentres un lugar donde puedas ser tú, sin filtros ni miedos.",
-  "Que tus días tengan la suavidad de una tarde bonita y la emoción de algo nuevo.",
-  "Que las personas que te rodean sepan cuidar la luz tan linda que llevas.",
-  "Que cada sueño encuentre, poquito a poquito, la forma de hacerse realidad.",
-  "Que incluso en los días difíciles recuerdes lo valiosa y especial que eres.",
-  "Y que la vida te devuelva multiplicado todo lo bonito que compartes. ♡"
+  "Un 16 de Diciembre de 2005 nació Meri, una bebé tan linda y pequeña",
+  "Meri era una niña feliz, linda e inocente y poco a poco fue creciendo y a su vez descubriendo, jugando," +  
+  " riendo y divirtiendose muchito",
+  "Al pasar los años lamentablemente mucho cambio... Meri paso por mucho, fue lastimada y herida multiples ocasiones",
+  "Conocio a mucha gente en su camino... compañeros, amigos, parejas... y también perdio mucha gente importante...",
+  "Pero a pesar de todo el dolor Meri siguío y sí... fue complicado llegar hasta aquí después de"
+  + " 21 años",
+  "Y sin darse cuenta un 23 de Junio de 2026 entro al directo de alguién...",
+  "Y ese alguién no sabia que esa primera interacción... comenzaría una nueva y linda historias"
+  +" con aquella chica llamada Meri ♡"
 ];
 
 let found = 0;
@@ -98,7 +101,7 @@ stars.forEach((star, index) => {
     const wishIndex = found;
     found += 1;
 
-    progressText.textContent = `${found} de 7 luces encontradas`;
+    progressText.textContent = `${found} de 7 luces`;
     progressFill.style.width = `${(found / stars.length) * 100}%`;
     message.textContent = wishes[wishIndex];
     garden.classList.add("is-growing");
@@ -106,7 +109,7 @@ stars.forEach((star, index) => {
     if (found === stars.length) {
       sky.classList.add("all-found");
       garden.classList.add("is-blooming");
-      message.textContent = "Mira lo que hiciste... convertiste siete lucecitas en algo precioso. ♡";
+      message.textContent = "Felicidades ♡";
       reveal.hidden = false;
       reveal.classList.add("is-visible");
       if (motion && !reducedMotion) {

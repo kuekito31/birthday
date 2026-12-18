@@ -54,14 +54,14 @@
 .constellation-kicker {
   margin: 0 0 12px;
   color: #d6b5d7;
-  font-size: .68rem;
+  font-size: 1.58rem;
   font-weight: 800;
   letter-spacing: .24em;
 }
 .constellation-title {
   max-width: 780px;
   color: #fff3fb;
-  font-size: clamp(2rem, 5vw, 3.9rem);
+  font-size: clamp(1.5rem, 5vw, 3rem);
   line-height: 1.05;
   text-shadow: 0 4px 26px rgba(218,165,219,.25);
   transform: none;
@@ -145,7 +145,7 @@
   z-index: 2;
   display: grid;
   flex: 0 0 auto;
-  width: clamp(220px, 30vh, 310px);
+  width: clamp(220px, 30vh, 410px);
   aspect-ratio: 1;
   place-items: center;
   margin: clamp(8px, 1.5vh, 16px) auto 0;
@@ -218,10 +218,10 @@
 }
 .moon-caption {
   position: absolute;
-  bottom: 1%;
+  bottom: 2%;
   color: #c7b6d5;
   font-family: "Fredoka", "Trebuchet MS", sans-serif;
-  font-size: .78rem;
+  font-size: .88rem;
   font-style: italic;
   letter-spacing: .08em;
 }
