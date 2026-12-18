@@ -1,0 +1,44 @@
+/* Desplazamiento adaptable compartido para todas las pantallas.
+   Solo aparece cuando el contenido no cabe en la ventana. */
+html,
+body {
+  height: auto;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: auto;
+}
+
+.birthday-page {
+  height: auto !important;
+  min-height: 100svh;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+
+/* En ventanas bajas o estrechas, el contenido comienza arriba y puede desplazarse.
+   No se alteran tamaños, colores, animaciones ni componentes internos. */
+@media (max-height: 760px), (max-width: 760px) {
+  .birthday-page {
+    place-items: start center;
+  }
+
+  .reason-page {
+    justify-content: flex-start;
+  }
+
+  .constellation-page,
+  .music-page,
+  .final-page {
+    height: auto !important;
+    min-height: 100svh;
+  }
+
+  .music-page .music-shell {
+    height: auto !important;
+    min-height: 100svh;
+  }
+
+  .final-content {
+    min-height: 0;
+  }
+}
