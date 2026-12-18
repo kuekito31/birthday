@@ -95,6 +95,81 @@ let activeScene = "dawn";
 let activeSong = null;
 let karaokeTimer = null;
 let karaokeIndex = 0;
+let dawnPlayed = false;
+
+// Paisaje procedural: cada visita crea una composición distinta sin mover los controles.
+function buildLivingLandscape() {
+  const sky = document.querySelector(".music-sky-art");
+  if (!sky || sky.querySelector(".music-random-scenery")) return;
+  const scenery = document.createElement("div");
+  scenery.className = "music-random-scenery";
+  scenery.setAttribute("aria-hidden", "true");
+
+  const cloudLayer = document.createElement("div");
+  cloudLayer.className = "random-cloud-layer";
+  for (let i = 0; i < 5; i++) {
+    const cloud = document.createElement("span");
+    cloud.className = "random-cloud random-cloud--" + (i % 3 + 1);
+    cloud.style.top = (8 + Math.random() * 38) + "%";
+    cloud.style.setProperty("--cloud-scale", (0.55 + Math.random() * 0.7).toFixed(2));
+    cloud.style.setProperty("--cloud-duration", (34 + Math.random() * 34) + "s");
+    cloud.style.animationDelay = (-Math.random() * 40) + "s";
+    cloudLayer.appendChild(cloud);
+  }
+  scenery.appendChild(cloudLayer);
+
+  const mountainLayer = document.createElement("div");
+  mountainLayer.className = "random-mountain-layer";
+  for (let i = 0; i < 2; i++) {
+    const mountain = document.createElement("span");
+    mountain.className = "random-mountain";
+    mountain.style.left = (18 + Math.random() * 58) + "%";
+    mountain.style.setProperty("--mountain-size", (90 + Math.random() * 115) + "px");
+    mountainLayer.appendChild(mountain);
+  }
+  scenery.appendChild(mountainLayer);
+
+  if (Math.random() > 0.42) {
+    const lake = document.createElement("span");
+    lake.className = "random-lake";
+    lake.style.left = (12 + Math.random() * 65) + "%";
+    scenery.appendChild(lake);
+  }
+
+  const treeLayer = document.createElement("div");
+  treeLayer.className = "random-tree-layer";
+  const treeCount = 5 + Math.floor(Math.random() * 5);
+  for (let i = 0; i < treeCount; i++) {
+    const tree = document.createElement("span");
+    tree.className = "random-tree";
+    tree.style.left = (4 + Math.random() * 92) + "%";
+    tree.style.setProperty("--tree-size", (34 + Math.random() * 56) + "px");
+    tree.style.setProperty("--tree-tall", (48 + Math.random() * 48) + "px");
+    tree.style.setProperty("--tree-depth", (0.55 + Math.random() * 0.55).toFixed(2));
+    treeLayer.appendChild(tree);
+  }
+  scenery.appendChild(treeLayer);
+
+  const flowerLayer = document.createElement("div");
+  flowerLayer.className = "random-flower-layer";
+  const flowerCount = 7 + Math.floor(Math.random() * 8);
+  for (let i = 0; i < flowerCount; i++) {
+    const flower = document.createElement("span");
+    flower.className = "random-flower";
+    flower.textContent = ["✿", "❀", "✾", "✧"][Math.floor(Math.random() * 4)];
+    flower.style.left = (2 + Math.random() * 96) + "%";
+    flower.style.setProperty("--flower-size", (10 + Math.random() * 15) + "px");
+    flower.style.bottom = (5 + Math.random() * 45) + "%";
+    flowerLayer.appendChild(flower);
+  }
+  scenery.appendChild(flowerLayer);
+
+  const walker = document.createElement("span");
+  walker.className = "little-walker";
+  walker.innerHTML = '<i></i><b></b><em></em>';
+  scenery.appendChild(walker);
+  sky.insertBefore(scenery, sky.querySelector(".music-rain"));
+}
 
 function stopSongCards() {
   cards.forEach(card => {
@@ -186,10 +261,9 @@ function changeScene(scene) {
   subtitle.textContent = description;
   kicker.textContent = eyebrow;
 
-  if (scene === "dawn") {
-    // Cada entrada a Amanecer vuelve a comenzar desde la penumbra.
-    page.classList.remove("is-entering-dawn");
-    void page.offsetWidth;
+  if (scene === "dawn" && !dawnPlayed) {
+    // La animación de amanecer solo ocurre al entrar por primera vez desde la pantalla 3.
+    dawnPlayed = true;
     page.classList.add("is-entering-dawn");
   } else {
     page.classList.remove("is-entering-dawn");
@@ -246,12 +320,41 @@ cards.forEach(card => {
   });
 });
 
+// Cerrar la ficha al tocar fuera de ella o pulsar Escape; el botón siempre queda accesible.
+document.addEventListener("click", (event) => {
+  if (event.target.closest(".song-cloud")) return;
+  cards.forEach(card => {
+    const toggle = card.querySelector(".song-info-toggle");
+    const panel = card.querySelector(".song-info");
+    if (toggle && panel) {
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Mostrar título y artista");
+      toggle.textContent = "⌄";
+      panel.hidden = true;
+    }
+  });
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  cards.forEach(card => {
+    const toggle = card.querySelector(".song-info-toggle");
+    const panel = card.querySelector(".song-info");
+    if (toggle && panel) {
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Mostrar título y artista");
+      toggle.textContent = "⌄";
+      panel.hidden = true;
+    }
+  });
+});
+
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && activeScene === "night") finalAudio.pause();
   else if (!document.hidden && activeScene === "night" && !finalAudio.ended) finalAudio.play().catch(() => {});
 });
 
 // La página comienza en Amanecer; el audio nocturno solo se solicita al pulsar Noche.
+buildLivingLandscape();
 changeScene("dawn");
 
 // Entrada inicial y partículas: la lluvia se activa solo durante la escena nocturna.
