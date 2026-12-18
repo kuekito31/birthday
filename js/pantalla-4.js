@@ -198,6 +198,23 @@ function buildLivingLandscape() {
     cloudLayer.appendChild(cloud);
   }
   scenery.appendChild(cloudLayer);
+
+  // Pajaritos que cruzan el cielo en trayectorias y alturas aleatorias.
+  const birdLayer = document.createElement("div");
+  birdLayer.className = "random-bird-layer";
+  for (let i = 0; i < 9; i++) {
+    const bird = document.createElement("span");
+    bird.className = "random-bird";
+    bird.textContent = "⌃";
+    bird.style.top = (10 + Math.random() * 42) + "%";
+    bird.style.setProperty("--bird-size", (13 + Math.random() * 13) + "px");
+    bird.style.setProperty("--bird-duration", (22 + Math.random() * 28) + "s");
+    bird.style.setProperty("--bird-opacity", (0.42 + Math.random() * 0.42).toFixed(2));
+    bird.style.animationDelay = (-Math.random() * 48) + "s";
+    bird.style.setProperty("--bird-tilt", (Math.random() * 24 - 12) + "deg");
+    birdLayer.appendChild(bird);
+  }
+  scenery.appendChild(birdLayer);
   sky.insertBefore(scenery, sky.querySelector(".music-rain"));
 }
 function stopSongCards() {
