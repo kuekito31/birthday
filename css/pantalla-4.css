@@ -311,3 +311,246 @@
 @media(prefers-reduced-motion:reduce) {
   .song-info-toggle { transition: none; }
 }
+
+
+/* PAISAJE VIVO: árboles, pradera y variaciones cromáticas para cada momento. */
+.music-forest {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 19%;
+  left: 0;
+  display: flex;
+  height: 31%;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 0 2%;
+  pointer-events: none;
+  opacity: .88;
+  transition: filter 1.4s ease, opacity 1.4s ease;
+}
+.land-tree {
+  position: relative;
+  display: block;
+  width: clamp(28px, 5vw, 66px);
+  height: var(--tree-height, 72%);
+  flex: 0 1 auto;
+  filter: drop-shadow(0 8px 10px rgba(39,72,69,.12));
+  transform: scale(var(--tree-scale, 1));
+  transform-origin: bottom center;
+}
+.land-tree::before {
+  position: absolute;
+  right: 0;
+  bottom: 19%;
+  left: 0;
+  height: 78%;
+  content: "";
+  border-radius: 48% 52% 43% 57% / 55% 54% 46% 45%;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(255,255,255,.2), transparent 48%),
+    linear-gradient(145deg, #8fc49a, #477e72 78%);
+  box-shadow: -17px 19px 0 -7px #6da487, 17px 22px 0 -8px #5e967d, 0 36px 0 -13px #477c70;
+}
+.land-tree::after {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 45%;
+  width: 13%;
+  height: 30%;
+  content: "";
+  border-radius: 8px;
+  background: linear-gradient(90deg, #80645a, #b18a70, #70574f);
+}
+.land-tree--1 { --tree-height: 67%; --tree-scale: .82; }
+.land-tree--2 { --tree-height: 93%; --tree-scale: 1.05; }
+.land-tree--3 { --tree-height: 58%; --tree-scale: .72; }
+.land-tree--4 { --tree-height: 82%; --tree-scale: .94; }
+.land-tree--5 { --tree-height: 63%; --tree-scale: .78; }
+.land-tree--6 { --tree-height: 96%; --tree-scale: 1.08; }
+.land-tree--7 { --tree-height: 72%; --tree-scale: .86; }
+.land-tree--8 { --tree-height: 56%; --tree-scale: .7; }
+.music-meadow {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 18%;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(106,160,112,0), rgba(72,133,103,.36) 32%, rgba(47,111,87,.72));
+  transition: filter 1.4s ease, background 1.4s ease;
+}
+.meadow-grass {
+  position: absolute;
+  right: -5%;
+  bottom: -38%;
+  left: -5%;
+  height: 95%;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg, rgba(128,177,112,.65), rgba(51,111,83,.88));
+}
+.meadow-flower {
+  position: absolute;
+  z-index: 2;
+  bottom: 28%;
+  color: #fff0d4;
+  font-size: clamp(14px, 2vw, 25px);
+  text-shadow: 0 0 12px rgba(255,244,210,.7);
+  animation: meadow-sway 4.5s ease-in-out infinite alternate;
+}
+.meadow-flower--1 { left: 12%; }
+.meadow-flower--2 { left: 31%; bottom: 17%; animation-delay: -1.5s; }
+.meadow-flower--3 { right: 24%; bottom: 34%; animation-delay: -2.2s; }
+.meadow-flower--4 { right: 9%; bottom: 18%; animation-delay: -.8s; }
+.music-page[data-scene="dawn"] .land-tree::before {
+  background: linear-gradient(145deg, #bd9295, #705c79 78%);
+  box-shadow: -17px 19px 0 -7px #a87983, 17px 22px 0 -8px #8a6a80, 0 36px 0 -13px #6b5876;
+}
+.music-page[data-scene="sunset"] .land-tree::before {
+  background: linear-gradient(145deg, #bd806e, #654b68 78%);
+  box-shadow: -17px 19px 0 -7px #a86e69, 17px 22px 0 -8px #86576b, 0 36px 0 -13px #594761;
+}
+.music-page[data-scene="night"] .land-tree::before {
+  background: linear-gradient(145deg, #53627a, #202d4b 78%);
+  box-shadow: -17px 19px 0 -7px #3c4e6b, 17px 22px 0 -8px #30415f, 0 36px 0 -13px #202c48;
+}
+.music-page[data-scene="night"] .land-tree::after { background: #27304b; }
+.music-page[data-scene="dawn"] .music-meadow {
+  background: linear-gradient(180deg, rgba(169,123,132,0), rgba(141,104,123,.44) 32%, rgba(84,72,105,.76));
+}
+.music-page[data-scene="sunset"] .music-meadow {
+  background: linear-gradient(180deg, rgba(180,112,100,0), rgba(133,79,94,.48) 32%, rgba(65,55,91,.82));
+}
+.music-page[data-scene="night"] .music-meadow {
+  background: linear-gradient(180deg, rgba(50,66,91,0), rgba(39,54,82,.58) 32%, rgba(20,34,59,.9));
+}
+.music-page[data-scene="night"] .meadow-flower { color: #d8d8f6; opacity: .62; }
+@keyframes meadow-sway {
+  from { transform: rotate(-7deg) translateY(0); }
+  to { transform: rotate(8deg) translateY(-4px); }
+}
+
+/* Amanecer: comienza en penumbra y deja que el sol ilumine todo el paisaje. */
+.music-page.is-entering-dawn::before {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(180deg, #10172d 0%, #242b49 48%, #51465f 100%);
+  animation: dawn-sky-opening 5.2s cubic-bezier(.4,0,.2,1) both;
+}
+.music-page.is-entering-dawn .music-sun {
+  animation: dawn-sun-rise 5.2s cubic-bezier(.22,.72,.25,1) both;
+}
+.music-page.is-entering-dawn .music-forest,
+.music-page.is-entering-dawn .music-meadow,
+.music-page.is-entering-dawn .music-hill {
+  animation: dawn-land-awake 5.2s ease both;
+}
+@keyframes dawn-sky-opening {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes dawn-sun-rise {
+  0% { top: 55%; opacity: .08; transform: translate(-50%, 18px) scale(.72); }
+  55% { opacity: .58; }
+  100% { top: 34%; opacity: .78; transform: translateX(-50%) scale(1); }
+}
+@keyframes dawn-land-awake {
+  0% { filter: brightness(.28) saturate(.55); }
+  100% { filter: brightness(1) saturate(1); }
+}
+
+/* Las tarjetas ahora tienen silueta de nube: cuerpo suave y tres volúmenes esponjosos. */
+.song-cloud {
+  isolation: isolate;
+  border: 0;
+  border-radius: 46% 54% 43% 57% / 47% 43% 57% 53%;
+  background: linear-gradient(155deg, rgba(255,255,255,.97), rgba(232,246,255,.88) 58%, rgba(255,255,255,.94));
+  box-shadow: 0 18px 38px rgba(60,111,145,.19), inset 0 2px 0 rgba(255,255,255,.98);
+}
+.song-cloud::before,
+.song-cloud::after {
+  position: absolute;
+  z-index: 0;
+  content: "";
+  border-radius: 50%;
+  background: linear-gradient(150deg, rgba(255,255,255,.98), rgba(235,247,255,.92));
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.95), 0 8px 20px rgba(60,111,145,.1);
+  pointer-events: none;
+}
+.song-cloud::before {
+  top: -17%;
+  left: 15%;
+  width: 43%;
+  height: 47%;
+}
+.song-cloud::after {
+  top: -10%;
+  right: 12%;
+  width: 37%;
+  height: 40%;
+}
+.song-cloud .song-cover,
+.song-cloud .song-play,
+.song-cloud .song-info-toggle { position: relative; z-index: 2; }
+.song-cloud .song-info { z-index: 6; }
+.song-cloud .song-cover {
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(65,91,120,.18);
+}
+.song-cloud .song-play {
+  box-shadow: 0 6px 17px rgba(91,137,177,.3), 0 0 0 5px rgba(255,255,255,.35);
+}
+.song-cloud:nth-child(2),
+.song-cloud:nth-child(3) { transform: none; }
+.song-cloud[data-scene-card="dawn"]:nth-child(2),
+.song-cloud[data-scene-card="day"]:nth-child(4),
+.song-cloud[data-scene-card="sunset"]:nth-child(6) { transform: translateY(13px); }
+.song-cloud[data-scene-card="dawn"]:nth-child(7),
+.song-cloud[data-scene-card="day"]:nth-child(9),
+.song-cloud[data-scene-card="sunset"]:nth-child(11) { transform: translateY(-9px); }
+.song-cloud[data-scene-card="dawn"]:nth-child(8),
+.song-cloud[data-scene-card="day"]:nth-child(10),
+.song-cloud[data-scene-card="sunset"]:nth-child(12) { transform: translateY(9px); }
+
+/* La barra compartida recibe aquí un tema nocturno propio, sin afectar las demás pantallas. */
+.music-page .page-navigation.music-nav {
+  color: #f5edf8 !important;
+  border-color: rgba(255,255,255,.24) !important;
+  background: rgba(25,31,57,.88) !important;
+  box-shadow: 0 10px 34px rgba(12,20,42,.3) !important;
+}
+.music-page .page-navigation.music-nav .nav-soft-button,
+.music-page .page-navigation.music-nav .page-indicator {
+  color: #fff !important;
+  opacity: 1 !important;
+}
+.music-page .page-navigation.music-nav .nav-soft-button {
+  border-color: rgba(255,255,255,.28) !important;
+  background: rgba(255,255,255,.12) !important;
+}
+.music-page .page-navigation.music-nav .page-indicator i {
+  background: rgba(255,255,255,.62) !important;
+}
+.music-page .page-navigation.music-nav .nav-soft-button--next { color: #ffe1c8 !important; }
+
+@media (max-width: 760px) {
+  .music-forest { bottom: 17%; height: 27%; padding: 0; }
+  .music-meadow { height: 15%; }
+  .land-tree { width: clamp(22px, 7vw, 42px); }
+  .song-cloud::before { top: -13%; }
+  .song-cloud::after { top: -8%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-page.is-entering-dawn::before,
+  .music-page.is-entering-dawn .music-sun,
+  .music-page.is-entering-dawn .music-forest,
+  .music-page.is-entering-dawn .music-meadow,
+  .music-page.is-entering-dawn .music-hill,
+  .meadow-flower { animation: none !important; }
+}
