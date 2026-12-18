@@ -1196,11 +1196,11 @@
   will-change:transform;
 }
 @keyframes flower-cross {
-  0% { transform:translate3d(-10vw,0,0) rotate(-7deg); }
-  25% { transform:translate3d(18vw,-5px,0) rotate(5deg); }
-  50% { transform:translate3d(50vw,2px,0) rotate(-4deg); }
-  75% { transform:translate3d(82vw,-4px,0) rotate(6deg); }
-  100% { transform:translate3d(110vw,0,0) rotate(-5deg); }
+  0% { transform:translate3d(110vw,0,0) rotate(7deg); }
+  25% { transform:translate3d(82vw,-5px,0) rotate(-5deg); }
+  50% { transform:translate3d(50vw,2px,0) rotate(4deg); }
+  75% { transform:translate3d(18vw,-4px,0) rotate(-6deg); }
+  100% { transform:translate3d(-10vw,0,0) rotate(5deg); }
 }
 @media(prefers-reduced-motion:reduce) {
   .random-flower-layer .random-flower { animation:none !important; }
