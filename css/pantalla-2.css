@@ -83,7 +83,7 @@
 .reason-track {
   position: relative;
   display: flex;
-  align-items: stretch;
+  align-items: center;
   gap: clamp(14px, 2.2vw, 26px);
   width: max-content;
   transition: transform 550ms cubic-bezier(.2,.8,.2,1);
@@ -92,6 +92,7 @@
 .reason-card {
   position: relative;
   flex: 0 0 clamp(270px, 31vw, 360px);
+  height: var(--reason-card-rest-height, auto);
   padding: 8px;
   overflow: hidden;
   color: #76546d;
@@ -102,10 +103,11 @@
   opacity: .62;
   cursor: pointer;
   transform: scale(.92);
-  transition: opacity 400ms ease, transform 400ms ease, box-shadow 400ms ease;
+  transition: height 380ms cubic-bezier(.2,.8,.2,1), opacity 400ms ease, transform 400ms ease, box-shadow 400ms ease;
 }
 .reason-card.is-active {
   z-index: 2;
+  height: auto;
   opacity: 1;
   transform: scale(1);
   box-shadow: 0 22px 52px rgba(145,94,132,.2), 0 0 0 3px rgba(255,255,255,.55), inset 0 1px 0 #fff;
@@ -114,7 +116,8 @@
 .reason-card__inner {
   position: relative;
   display: flex;
-  min-height: 100%;
+  min-height: 0;
+  height: 100%;
   flex-direction: column;
   align-items: center;
   padding: 17px 19px 20px;
@@ -328,6 +331,7 @@
   filter: saturate(1.08);
 }
 .reason-card.is-active .reason-card__inner {
+  height: auto;
   background:
     radial-gradient(circle at 0 0, rgba(255,222,237,.62), transparent 38%),
     radial-gradient(circle at 100% 100%, rgba(218,241,227,.68), transparent 40%),
