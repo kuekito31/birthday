@@ -91,7 +91,7 @@ const nightMessages = [
   { text: "Feliz cumpleaños, Meri. Que nunca te falten motivos para volver a sonreír. ♡", duration: 8000 }
 ];
 
-let activeScene = "day";
+let activeScene = "dawn";
 let activeSong = null;
 let karaokeTimer = null;
 let karaokeIndex = 0;
@@ -186,6 +186,13 @@ function changeScene(scene) {
   subtitle.textContent = description;
   kicker.textContent = eyebrow;
 
+  if (scene === "dawn") {
+    // Cada entrada a Amanecer vuelve a comenzar desde la penumbra.
+    page.classList.remove("is-entering-dawn");
+    void page.offsetWidth;
+    page.classList.add("is-entering-dawn");
+  }
+
   if (scene === "night") {
     enterNight();
     return;
@@ -242,8 +249,8 @@ document.addEventListener("visibilitychange", () => {
   else if (!document.hidden && activeScene === "night" && !finalAudio.ended) finalAudio.play().catch(() => {});
 });
 
-// Al abrir la página se muestra el día; la música nocturna empieza únicamente al pulsar Noche.
-cards.forEach(card => { card.hidden = card.dataset.sceneCard !== "day"; });
+// La página comienza en Amanecer; el audio nocturno solo se solicita al pulsar Noche.
+changeScene("dawn");
 
 // Entrada inicial y partículas: la lluvia se activa solo durante la escena nocturna.
 if (motion && !reducedMotion) {
